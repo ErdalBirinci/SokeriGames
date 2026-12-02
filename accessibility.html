@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Accessibility statement — SOKERI</title>
+<meta name="description" content="SOKERI targets WCAG 2.2 Level AA. Read what has been implemented, what is still imperfect, and how to report a barrier.">
+<meta name="theme-color" content="#f6f3ec">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23f6f3ec'/%3E%3Cpath d='M6 17.2c2.5 0 2.5-5.2 5-5.2s2.5 5.2 5 5.2 2.5-5.2 5-5.2 2.4 3.1 5 3.1' stroke='%239c5216' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="legal-page">
+
+<a class="skip" href="#main">Skip to content</a>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="site-head">
+  <div class="wrap head-in">
+    <a class="brand" href="index.html" aria-label="SOKERI — back to the collection">
+      <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <circle cx="16" cy="16" r="13" stroke="currentColor" stroke-opacity=".28"/>
+        <path d="M6 17.2c2.5 0 2.5-5.2 5-5.2s2.5 5.2 5 5.2 2.5-5.2 5-5.2 2.4 3.1 5 3.1" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+      </svg>
+      <span class="brand-name">Sokeri<span>.</span></span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Legal">
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+      <a href="medical-disclaimer.html">Medical</a>
+      <a href="accessibility.html" aria-current="page">Accessibility</a>
+      <a href="licences.html">Licences</a>
+      <a class="nav-play" href="index.html#games">The six <span aria-hidden="true">↗</span></a>
+    </nav>
+    <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="nav" aria-label="Open menu">
+      <span aria-hidden="true"></span>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap legal-head">
+    <p class="eyebrow"><span class="dot" aria-hidden="true"></span> Accessibility</p>
+    <h1>Accessibility statement</h1>
+    <p class="legal-meta">Last updated 2 December 2026 · Version 1.0 · Self-assessed</p>
+    <p class="legal-summary">
+      This site aims to meet WCAG 2.2 Level AA, and to be usable by keyboard, by screen reader and by someone who
+      has asked their device to reduce motion. Some of it is still imperfect, and this page says where.
+    </p>
+  </div>
+
+  <div class="wrap legal-grid">
+    <nav class="toc" aria-label="On this page">
+      <p>On this page</p>
+      <ol>
+        <li><a href="#target">Target</a></li>
+        <li><a href="#measures">What is in place</a></li>
+        <li><a href="#limits">Known limitations</a></li>
+        <li><a href="#games">The games themselves</a></li>
+        <li><a href="#feedback">Feedback</a></li>
+        <li><a href="#enforcement">Formal routes</a></li>
+        <li><a href="#assessment">How this was assessed</a></li>
+      </ol>
+    </nav>
+
+    <div class="prose">
+      <h2 id="target">1. Target</h2>
+      <p>
+        The target is <strong>WCAG 2.2 Level AA</strong>, the standard referenced by EN 301 549 in the European
+        Union, by Section 508 in the United States, and by the European Accessibility Act for consumer services.
+        This is a free, non-commercial project, but the same bar applies: a game about diabetes should not exclude
+        people with disabilities.
+      </p>
+      <p>
+        This statement covers this website. The six games are separate applications and are addressed in
+        <a href="#games">section 4</a>.
+      </p>
+
+      <h2 id="measures">2. What is in place</h2>
+      <table>
+        <thead>
+          <tr><th scope="col">Area</th><th scope="col">Implementation</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Structure</td><td>Semantic landmarks, one main heading per page, a logical heading order, and lists used as lists.</td></tr>
+          <tr><td>Keyboard</td><td>Every link and control is reachable and operable with a keyboard, in a sensible order. No keyboard traps. A skip link jumps past the navigation.</td></tr>
+          <tr><td>Focus</td><td>A visible focus ring on every interactive element, with sufficient contrast against the dark background.</td></tr>
+          <tr><td>Contrast</td><td>Body text and interface labels are checked against WCAG AA contrast ratios on the darkest and lightest backgrounds used.</td></tr>
+          <tr><td>Text size</td><td>Text scales to 200% without loss of content or function; no text is rendered inside images.</td></tr>
+          <tr><td>Reflow</td><td>Layouts reflow to a 320 CSS pixel viewport without horizontal scrolling, apart from wide data tables.</td></tr>
+          <tr><td>Motion</td><td>The animated background, card tilt, scroll reveals and the marquee all stop when the operating system requests reduced motion. The marquee also has its own pause control.</td></tr>
+          <tr><td>Media</td><td>No autoplaying audio or video. Decorative graphics are hidden from assistive technology; meaningful images have text alternatives.</td></tr>
+          <tr><td>Charts and diagrams</td><td>The glucose-band diagram is an accessible image with a title and a full text description, and the same information is written out next to it.</td></tr>
+          <tr><td>Timing</td><td>Nothing on this website runs on a timer. Only the games do, and they say so.</td></tr>
+          <tr><td>Consent</td><td>No cookie banner, because no cookies are set. Nothing to dismiss, nothing to misclick.</td></tr>
+          <tr><td>Without JavaScript</td><td>All text, links and legal content remain visible and usable; only the decorative motion is lost.</td></tr>
+        </tbody>
+      </table>
+
+      <h2 id="limits">3. Known limitations</h2>
+      <ul>
+        <li>
+          <strong>No external audit.</strong> This statement is a self-assessment. Accessibility has been built in and
+          checked manually, but it has not been certified by a third party.
+        </li>
+        <li>
+          <strong>The games are not covered by this statement.</strong> Each game is a separate application with its own
+          interface, and none has been audited to WCAG 2.2 AA.
+        </li>
+        <li>
+          <strong>Key art.</strong> The six key illustrations are decorative and were generated with an AI image model.
+          They are described in text, but they carry no information you need in order to use the site.
+        </li>
+        <li>
+          <strong>Wide tables.</strong> Some legal tables may scroll horizontally on very narrow screens. No content is
+          lost, and the same information appears in the surrounding text.
+        </li>
+        <li>
+          <strong>The marquee.</strong> It is decorative, it pauses on hover and focus, it has a pause button, and it is
+          removed entirely for reduced-motion users.
+        </li>
+      </ul>
+
+      <h2 id="games">4. The games themselves</h2>
+      <table>
+        <thead>
+          <tr><th scope="col">Game</th><th scope="col">Accessibility notes</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>HypoDash</td><td>Reflex-based and time-pressured; relies on colour and speed. Keyboard and touch controls. Not playable in full by someone who cannot react quickly, and not designed as an audio game.</td></tr>
+          <tr><td>SokerDeck</td><td>Turn-based, so there is no time pressure. Card text is the primary information channel; some rarity cues also use colour.</td></tr>
+          <tr><td>SokeriPet</td><td>A Chrome side-panel extension. Its small canvas interface has limited screen-reader support and depends on Chrome 116 or newer.</td></tr>
+          <tr><td>CarbGuessr</td><td>Time-pressured and image-based. Plates are described in text, but estimating from a photograph is inherently visual.</td></tr>
+          <tr><td>3 A.M. Compression Low</td><td>Designed for a group around one phone, with a print-and-play alternative in high-contrast black on white.</td></tr>
+          <tr><td>Pancreas Inc.</td><td>Turn-based resource management with printed labels and hand-drawn panels; colour is used alongside text, not instead of it.</td></tr>
+        </tbody>
+      </table>
+      <p>
+        Improving access in the games is ongoing work. Reports about a specific barrier are genuinely useful — see below.
+      </p>
+
+      <h2 id="feedback">5. Feedback</h2>
+      <p>
+        If you meet a barrier on this site or in a game, please describe it at
+        <a href="https://github.com/ErdalBirinci" target="_blank" rel="noopener">github.com/ErdalBirinci</a>.
+        Useful details: the page or game, what you were trying to do, the assistive technology and browser you used,
+        and what happened instead.
+      </p>
+      <p>
+        Reports are acknowledged as soon as possible and the aim is to respond substantively within 30 days. If a fix
+        will take longer, you will be told why and when to expect it.
+      </p>
+
+      <h2 id="enforcement">6. Formal routes</h2>
+      <p>
+        If a response does not resolve the issue, you may contact the authority responsible for accessibility or
+        equality in your country. In the EU and EEA, that is the national authority designated under the European
+        Accessibility Act or the Web Accessibility Directive; in the United States, the relevant federal agency or the
+        Department of Justice; in the UK, the Equality and Human Rights Commission. These routes exist regardless of
+        the size of the project.
+      </p>
+
+      <h2 id="assessment">7. How this was assessed</h2>
+      <p>
+        Assessment method: manual review of the markup, keyboard-only navigation, a screen-reader pass, contrast
+        measurements, a 320-pixel reflow check, a 200% zoom check, and a reduced-motion pass. The site was also checked
+        with JavaScript disabled.
+      </p>
+      <p>
+        Next review: on the next material content change, and no later than June 2027. The date at the top of this page
+        shows the current version.
+      </p>
+    </div>
+  </div>
+
+  <div class="wrap legal-foot">
+    <span>© 2026 Erdal Birinci · WCAG 2.2 AA target, self-assessed.</span>
+    <span>
+      <a href="index.html">The collection</a> ·
+      <a href="privacy.html">Privacy</a> ·
+      <a href="terms.html">Terms</a> ·
+      <a href="medical-disclaimer.html">Medical</a> ·
+      <a href="licences.html">Licences</a>
+    </span>
+  </div>
+</main>
+
+<script src="main.js" defer></script>
+</body>
+</html>
