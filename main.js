@@ -196,9 +196,9 @@
     '  y += u_mouse.y * 0.045 * persp;',
     '  gl_Position = vec4(x, y, 0.0, 1.0);',
     '  float fade = smoothstep(0.0, 0.12, z) * (1.0 - smoothstep(0.88, 1.0, z));',
-    '  v_alpha = fade * (0.14 + 0.40 * a_rand) * (0.50 + persp * 0.40);',
+    '  v_alpha = fade * (0.16 + 0.44 * a_rand) * (0.50 + persp * 0.40);',
     '  float t = clamp(a_pos.y * 1.15 + 0.5, 0.0, 1.0);',
-    '  v_color = mix(vec3(0.05, 0.38, 0.33), vec3(0.61, 0.32, 0.08), t);',
+    '  v_color = mix(vec3(0.16, 0.86, 0.70), vec3(1.0, 0.62, 0.24), t);',
     '  gl_PointSize = u_pixel * (0.9 + a_rand * 1.9) * persp;',
     '}'
   ].join('\n');

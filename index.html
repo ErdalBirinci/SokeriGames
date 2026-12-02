@@ -5,11 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SOKERI — Six games about type 1 diabetes</title>
 <meta name="description" content="Six free browser games about type 1 diabetes: a reflex game, a roguelike deckbuilder, a pixel dungeon, a carb-guessing game, an empathy card game and a satire. No accounts, no trackers — and not medical advice.">
-<meta name="theme-color" content="#f6f3ec">
-<meta name="color-scheme" content="light">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23f6f3ec'/%3E%3Cpath d='M6 17.2c2.5 0 2.5-5.2 5-5.2s2.5 5.2 5 5.2 2.5-5.2 5-5.2 2.4 3.1 5 3.1' stroke='%239c5216' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
-<link rel="preload" href="assets/fonts/instrument-serif-latin.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="theme-color" content="#07070c">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2307070c'/%3E%3Cpath d='M6 17.2c2.5 0 2.5-5.2 5-5.2s2.5 5.2 5 5.2 2.5-5.2 5-5.2 2.4 3.1 5 3.1' stroke='%23ffb648' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preload" href="assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
 <noscript><style>.reveal{opacity:1 !important;transform:none !important}.ticker-toggle{display:none}</style></noscript>
 </head>
@@ -55,25 +56,33 @@
     <div class="hero-glow" aria-hidden="true"></div>
 
     <div class="wrap hero-in">
-      <p class="eyebrow reveal"><span class="dot" aria-hidden="true"></span> A collection of six browser games <em>· type 1 diabetes</em></p>
+      <div class="hero-copy">
+        <p class="eyebrow reveal"><span class="dot" aria-hidden="true"></span> A collection of six browser games <em>· type 1 diabetes</em></p>
 
-      <h1 class="reveal" data-delay="1">Six games about <em>a twenty-four-hour job.</em></h1>
+        <h1 class="reveal" data-delay="1">Six games about <em>a twenty-four-hour job.</em></h1>
 
-      <p class="hero-lede reveal" data-delay="2">
-        Type 1 diabetes never takes a shift off. These six small, carefully made games are about the parts
-        that rarely make it into a leaflet — the reflex of a low, the arithmetic of a slice of birthday cake,
-        the silence of a bedside at 3 a.m.
-      </p>
+        <p class="hero-lede reveal" data-delay="2">
+          Type 1 diabetes never takes a shift off. These six small, carefully made games are about the parts
+          that rarely make it into a leaflet — the reflex of a low, the arithmetic of a slice of birthday cake,
+          the silence of a bedside at 3 a.m.
+        </p>
 
-      <div class="hero-actions reveal" data-delay="3">
-        <a class="btn btn-primary" href="#games">
-          Meet the six
-          <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </a>
-        <a class="btn btn-ghost" href="https://erdalbirinci.github.io/HypoDash/game.html" target="_blank" rel="noopener">
-          Play HypoDash
-          <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 12L12 4M12 4H5.5M12 4v6.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </a>
+        <div class="hero-actions reveal" data-delay="3">
+          <a class="btn btn-primary" href="#games">
+            Meet the six
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a class="btn btn-ghost" href="https://erdalbirinci.github.io/HypoDash/game.html" target="_blank" rel="noopener">
+            Play HypoDash
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 12L12 4M12 4H5.5M12 4v6.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-art reveal" data-delay="3" aria-hidden="true">
+        <div class="hero-shot hero-shot--a"><img src="assets/img/sokerdeck-title.jpg" alt="" width="1280" height="720" decoding="async"></div>
+        <div class="hero-shot hero-shot--b"><img src="assets/img/hypodash-play.png" alt="" width="480" height="270" decoding="async"></div>
+        <div class="hero-shot hero-shot--c"><img src="assets/img/carbguessr-reveal.jpg" alt="" width="1265" height="720" decoding="async"></div>
       </div>
 
       <ul class="hero-meta reveal" data-delay="4">
@@ -150,7 +159,7 @@
       <div class="games-grid">
 
         <!-- 01 HypoDash -->
-        <article class="card reveal" style="--g:#9c5216; --g-10:rgba(196,120,58,.10)">
+        <article class="card reveal" style="--g:#ffb020; --g-soft:rgba(255,176,32,.18)">
           <div class="card-media">
             <div class="shot shot--wide is-pixel">
               <img src="assets/img/hypodash-play.png" alt="Screenshot: the HypoDash play screen, with a capsule threading an insulin gate between amber glucose orbs and the glucose bar reading 65%, euglycemia." width="480" height="270" loading="lazy" decoding="async">
@@ -186,7 +195,7 @@
         </article>
 
         <!-- 02 SokerDeck -->
-        <article class="card reveal" data-delay="1" style="--g:#5a41c0; --g-10:rgba(90,65,192,.07)">
+        <article class="card reveal" data-delay="1" style="--g:#9d7bff; --g-soft:rgba(157,123,255,.2)">
           <div class="card-media">
             <div class="shot shot--wide">
               <img src="assets/img/sokerdeck-title.jpg" alt="Screenshot: the SokerDeck title screen, with the wordmark above Start a New Day and the runs, days survived and best wave counters." width="1280" height="720" loading="lazy" decoding="async">
@@ -222,7 +231,7 @@
         </article>
 
         <!-- 03 SokeriPet -->
-        <article class="card reveal" style="--g:#0b6f5d; --g-10:rgba(12,111,94,.08)">
+        <article class="card reveal" style="--g:#35e0a1; --g-soft:rgba(53,224,161,.18)">
           <div class="card-media">
             <div class="shot shot--screen">
               <img src="assets/img/sokeripet-arena.png" alt="Screenshot: the SokeriPet arena on floor 3, a knight with a round shield facing a Gumdrop Slime, with the floor and XP counters in the corners." width="936" height="568" loading="lazy" decoding="async">
@@ -258,7 +267,7 @@
         </article>
 
         <!-- 04 CarbGuessr -->
-        <article class="card reveal" data-delay="1" style="--g:#4f6817; --g-10:rgba(79,104,23,.08)">
+        <article class="card reveal" data-delay="1" style="--g:#c9ec57; --g-soft:rgba(201,236,87,.16)">
           <div class="card-media">
             <div class="shot shot--wide">
               <img src="assets/img/carbguessr-reveal.jpg" alt="Screenshot: the CarbGuessr reveal screen, with a bowl of pesto pasta beside the score, the net-carb and speed calls, and the modelled blood-glucose curve." width="1265" height="720" loading="lazy" decoding="async">
@@ -294,7 +303,7 @@
         </article>
 
         <!-- 05 3 A.M. Compression Low -->
-        <article class="card reveal" style="--g:#b3442c; --g-10:rgba(179,68,44,.08)">
+        <article class="card reveal" style="--g:#ff6a55; --g-soft:rgba(255,106,85,.18)">
           <div class="card-media">
             <div class="shot-pair">
               <div class="shot shot--tall">
@@ -335,7 +344,7 @@
         </article>
 
         <!-- 06 Pancreas Inc. -->
-        <article class="card reveal" data-delay="1" style="--g:#a83c68; --g-10:rgba(168,60,104,.08)">
+        <article class="card reveal" data-delay="1" style="--g:#ff7aae; --g-soft:rgba(255,122,174,.18)">
           <div class="card-media">
             <div class="shot shot--square">
               <img src="assets/img/pancreas-board.jpg" alt="Screenshot: day 1 of Pancreas Inc., with the factory floor marked Line Offline and the glucose, brain, mood and insulin readouts above it." width="973" height="1000" loading="lazy" decoding="async">
