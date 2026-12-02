@@ -331,9 +331,7 @@ a { color: inherit; }
 /* --- eyebrow ------------------------------------------------------------ */
 
 .eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
+  display: block;
   margin: 0;
   font-family: var(--mono);
   font-size: 10.5px;
@@ -347,6 +345,9 @@ a { color: inherit; }
   color: var(--amber);
 }
 .dot {
+  display: inline-block;
+  vertical-align: middle;
+  margin-right: 9px;
   width: 6px;
   height: 6px;
   border-radius: 50%;
@@ -448,7 +449,7 @@ a { color: inherit; }
   margin: 20px 0 0;
   font-family: var(--display);
   font-weight: 700;
-  font-size: clamp(2.85rem, 6.4vw, 5.9rem);
+  font-size: clamp(2.7rem, 5.8vw, 5.35rem);
   line-height: 0.9;
   letter-spacing: -0.045em;
   max-width: 13ch;
@@ -514,7 +515,7 @@ a { color: inherit; }
 
 .hero-art {
   position: relative;
-  height: clamp(300px, 38vw, 460px);
+  height: clamp(310px, 40vw, 500px);
   perspective: 1400px;
   z-index: 1;
 }
@@ -543,9 +544,9 @@ a { color: inherit; }
   height: 100%;
   object-fit: cover;
 }
-.hero-shot--c { width: 66%; left: 17%; top: 14%; transform: rotate(-2.5deg); z-index: 3; }
-.hero-shot--a { width: 46%; left: -7%; top: 2%; transform: rotate(-9deg); z-index: 1; opacity: 0.92; }
-.hero-shot--b { width: 42%; right: -5%; bottom: 3%; transform: rotate(7deg); z-index: 2; opacity: 0.94; }
+.hero-shot--c { width: 76%; left: 12%; top: 11%; transform: rotate(-2.5deg); z-index: 3; }
+.hero-shot--a { width: 52%; left: -8%; top: -1%; transform: rotate(-8deg); z-index: 1; opacity: 0.94; }
+.hero-shot--b { width: 48%; right: -8%; bottom: 0; transform: rotate(6deg); z-index: 2; opacity: 0.96; }
 .hero-art:hover .hero-shot--c { transform: rotate(-1deg) translateY(-8px); }
 .hero-art:hover .hero-shot--a { transform: rotate(-10deg) translateY(-3px); }
 .hero-art:hover .hero-shot--b { transform: rotate(8deg) translateY(-3px); }
@@ -569,7 +570,8 @@ a { color: inherit; }
   animation: marquee 46s linear infinite;
 }
 .ticker-track.is-paused { animation-play-state: paused; }
-.ticker:hover .ticker-track { animation-play-state: paused; }
+.ticker:hover .ticker-track,
+.ticker:focus-within .ticker-track { animation-play-state: paused; }
 .ticker-track span {
   font-family: var(--display);
   font-weight: 700;
@@ -946,6 +948,12 @@ a { color: inherit; }
     radial-gradient(900px 420px at 50% 0%, rgba(67, 227, 180, 0.08), transparent 70%),
     #0b0a12;
   overflow: hidden;
+}
+.band-scroll {
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(246, 242, 233, 0.25) transparent;
 }
 .band-svg { display: block; width: 100%; height: auto; }
 
@@ -1424,6 +1432,9 @@ a { color: inherit; }
   .hero-in { grid-template-columns: minmax(0, 1fr); }
   .hero h1 { max-width: 16ch; }
   .hero-art { order: 2; height: clamp(280px, 46vw, 400px); margin-top: 8px; }
+  .hero-shot--a { left: 0; top: 0; width: 50%; }
+  .hero-shot--b { right: 0; bottom: 0; width: 46%; }
+  .hero-shot--c { width: 74%; left: 13%; top: 10%; }
   .hero-copy { order: 1; }
   .hero-meta { order: 3; }
   .premise-grid { grid-template-columns: minmax(0, 1fr); }
@@ -1466,7 +1477,17 @@ a { color: inherit; }
 
   .sec-head { grid-template-columns: minmax(0, 1fr); align-items: start; }
   .sec-lede { justify-self: start; }
-  .games-grid { grid-template-columns: minmax(0, 1fr); }
+  .card-media { aspect-ratio: 4 / 3; padding-top: 44px; }
+  .card--pair .card-media,
+  .card--square .card-media { aspect-ratio: 1 / 1; }
+  .band-svg { width: 820px; max-width: none; }
+  .band-scroll {
+    -webkit-mask-image: linear-gradient(to right, #000 0, #000 90%, transparent 100%);
+    mask-image: linear-gradient(to right, #000 0, #000 90%, transparent 100%);
+  }
+  .band-scroll .axis-label,
+  .band-scroll .marker-label { font-size: 14px; }
+  .band-scroll .zone-label { font-size: 13px; }
   .principles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .foot-top { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .foot-brand { grid-column: 1 / -1; }
@@ -1478,11 +1499,19 @@ a { color: inherit; }
   .hero-meta li:nth-child(3) { padding-left: 0; border-left: 0; }
   .hero-meta li:nth-child(4) { padding-left: 16px; }
   .hero-actions .btn { flex: 1 1 auto; }
-  .hero-art { height: 250px; }
-  .hero-shot--a { width: 48%; left: -10%; }
-  .hero-shot--b { width: 44%; right: -8%; }
-  .hero-shot--c { width: 72%; left: 14%; }
-  .card-media { aspect-ratio: 4 / 3; }
+
+  /* One clean screen instead of three clipped cards on a phone. */
+  .hero-art { height: auto; margin-top: 4px; }
+  .hero-shot--a,
+  .hero-shot--b { display: none; }
+  .hero-shot--c {
+    position: relative;
+    left: 0;
+    top: 0;
+    width: 100%;
+    transform: none;
+  }
+  .games-grid { grid-template-columns: minmax(0, 1fr); }
   .principles { grid-template-columns: minmax(0, 1fr); }
   .craft-stats { grid-template-columns: minmax(0, 1fr); }
   .callout { flex-direction: column; align-items: flex-start; }
@@ -1514,7 +1543,12 @@ a { color: inherit; }
   }
   .reveal { opacity: 1; transform: none; }
   .band-curve { stroke-dashoffset: 0; }
-  .ticker-track { animation: none; }
+
+  /* The strip is decoration with text in it, so reduced-motion removes it
+     entirely (as the accessibility statement promises) rather than leaving a
+     frozen half-visible band behind. */
+  .ticker,
+  .ticker-toggle { display: none; }
 }
 
 @media print {
