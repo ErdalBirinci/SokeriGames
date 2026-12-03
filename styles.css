@@ -1942,6 +1942,20 @@ a { color: inherit; }
   /* The glucose curve is drawn by animating stroke-dashoffset on scroll; on
      paper the animation never runs, so the trace stays dashed out of sight. */
   .band-curve { stroke-dashoffset: 0 !important; }
+  /* The phone breakpoint pins the chart to 820px so it can be swiped; on a
+     710px-wide printable column that runs off the right edge of the paper. */
+  .band-scroll {
+    overflow: visible;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .band-svg {
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+  }
+  /* Chart labels are SVG fills, so the black-ink rule does not reach them. */
+  .band-figure svg text { fill: #222 !important; }
   /* The monogram is a filled disc on screen; without its fill it reads as a
      stray pair of letters beside the paragraph. */
   .signature-avatar { display: none; }
