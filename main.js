@@ -504,14 +504,13 @@
 })();
 
 /* ==========================================================================
-   Hub tools — filtering, glucose units, picker state, link hints, offline
+   Hub tools — filtering, glucose units, picker state, link hints
    Everything here is progressive: without it the page still reads and links.
    ========================================================================== */
 
 (function () {
   'use strict';
 
-  var script = document.currentScript;
   var params = new URLSearchParams(window.location.search);
 
   function saveParam (key, value) {
@@ -669,12 +668,28 @@
     link.appendChild(hint);
   });
 
-  /* ------------------------------------------------------- offline cache */
+  /* --------------------------------------------- retire the old cache
+     An earlier build registered a service worker here. It is gone; without a
+     version stamp on the assets it would only risk serving a stale stylesheet.
+     Unregister this site's worker (other projects share the origin) and delete
+     the cache it made, so returning visitors fall back to the HTTP cache. */
 
-  var offlineUrl = script && script.getAttribute('data-sw');
-  if (offlineUrl && 'serviceWorker' in navigator) {
-    window.addEventListener('load', function () {
-      navigator.serviceWorker.register(offlineUrl).catch(function () { /* offline is optional */ });
-    });
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.getRegistrations().then(function (registrations) {
+      registrations.forEach(function (registration) {
+        var worker = registration.active || registration.waiting || registration.installing;
+        if (worker && /\/SokeriGames\/sw\.js$/.test(worker.scriptURL)) {
+          registration.unregister();
+        }
+      });
+    }).catch(function () { /* nothing registered */ });
+  }
+
+  if (window.caches && caches.keys) {
+    caches.keys().then(function (keys) {
+      keys.forEach(function (key) {
+        if (key.indexOf('sokeri-') === 0) caches.delete(key);
+      });
+    }).catch(function () { /* storage unavailable */ });
   }
 })();

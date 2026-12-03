@@ -2077,6 +2077,21 @@ a { color: inherit; }
 
 .game-actions .game-back:hover { color: var(--text); }
 
+@media screen {
+  /* Both links were a bare 17px line. Give them a real 24px+ box; the source
+     links keep their rule as an underline so it stays next to the text. */
+  .sources-links { gap: 2px 12px; }
+  .sources-links a {
+    padding-block: 4px;
+    border-bottom: 0;
+    text-decoration: underline;
+    text-decoration-color: var(--line-2);
+    text-underline-offset: 4px;
+  }
+  .sources-links a:hover { text-decoration-color: rgba(255, 182, 72, 0.5); }
+  .game-actions .game-back { padding-block: 5px; }
+}
+
 .game-shot {
   margin: 0 0 clamp(28px, 4vw, 46px);
   border: 1px solid var(--line-2);
@@ -2206,10 +2221,6 @@ a { color: inherit; }
 @media (max-width: 560px) {
   .spec { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .filter-count { margin-left: 0; }
-  /* Keep every chip, but stop four rows of them from stretching each card. */
-  .chips { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
-  .chips::-webkit-scrollbar { display: none; }
-  .chips li { flex: 0 0 auto; }
 }
 
 @media print {
