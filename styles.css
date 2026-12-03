@@ -1672,6 +1672,13 @@ a { color: inherit; }
 .edu-game > p { margin: 0 0 10px; font-size: 0.94rem; }
 .edu-link { margin: 0 0 12px !important; }
 .edu-link a { font-weight: 600; }
+
+@media screen {
+  /* The play links and the 404 recovery links are the only control in
+     their line; their text boxes were 20px tall. */
+  .edu-link a,
+  .where-next a { display: inline-block; padding-block: 5px; }
+}
 .edu-game ul { margin: 0; padding-left: 18px; display: grid; gap: 6px; }
 .edu-game li { font-size: 0.92rem; }
 
