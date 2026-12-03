@@ -1895,6 +1895,9 @@ a { color: inherit; }
   .progress,
   .site-head,
   .ticker,
+  .ticker-toggle,
+  .nav-toggle,
+  .skip,
   .hero-canvas,
   .hero-art,
   .site-foot { display: none !important; }
@@ -1904,10 +1907,47 @@ a { color: inherit; }
 
   /* Every ink on the page goes black; the stylesheet otherwise keeps light text
      for elements that sit outside `.prose` (the page title, the summary, the
-     worksheet cards). */
+     worksheet cards). Gradient-clipped headlines have no fill at all once the
+     gradient is gone, so they get an explicit ink colour too. */
   *,
   *::before,
-  *::after { color: #000 !important; }
+  *::after {
+    color: #000 !important;
+    -webkit-text-fill-color: #000 !important;
+  }
+
+  /* Sections on the home page wait for an intersection observer before they
+     fade in, and the dark panels are near-black blocks. Neither survives the
+     trip to paper: the observer never fires and the panels swallow the text.
+     Flatten every surface and let borders carry the structure instead. */
+  .reveal { opacity: 1 !important; transform: none !important; }
+  *,
+  *::before,
+  *::after {
+    background-color: transparent !important;
+    background-image: none !important;
+    box-shadow: none !important;
+  }
+  .card,
+  .note,
+  .picker,
+  .picker-q,
+  .picker-result,
+  .source,
+  .callout,
+  .craft-panel,
+  .band-figure,
+  .edu-game,
+  .principle { border: 1px solid #c8c8c8; }
+  .btn { border: 1px solid #000; padding: 6px 12px; }
+  .card,
+  .card-media,
+  .shot {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  img,
+  video { max-width: 100%; }
 
   .wrap { max-width: none; }
   .legal-head { padding-top: 0; }
@@ -1918,13 +1958,22 @@ a { color: inherit; }
     padding-bottom: 0;
   }
   .prose > :last-child { margin-bottom: 0 !important; }
+
+  /* Keep a paragraph from ending a line deep inside the footer band. */
+  p,
+  li {
+    orphans: 2;
+    widows: 2;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
   .legal-summary { border-left-color: #000; }
 
   .edu-game {
     break-inside: avoid;
     page-break-inside: avoid;
-    margin-bottom: 8px;
-    padding: 9px 12px;
+    margin-bottom: 4px;
+    padding: 8px 12px;
     background: none;
     border: 1px solid #c8c8c8;
     border-left: 3px solid #000;
@@ -1933,18 +1982,20 @@ a { color: inherit; }
   .edu-head h3 { font-size: 1.02rem; }
   .edu-game > p { margin-bottom: 4px; font-size: 0.88rem; }
   .edu-link { margin-bottom: 5px !important; }
-  .edu-game ul { gap: 1px; }
+  .edu-game ul { gap: 0; }
   .edu-game li { font-size: 0.86rem; }
 
   .note {
     background: #f4f4f4;
     border: 1px solid #d6d6d6;
     border-left: 3px solid #000;
+    padding: 6px 10px;
+    margin-bottom: 0;
   }
 
   /* A section title must not sit alone at the foot of a sheet. */
   .prose h2 {
-    margin-top: 16px;
+    margin-top: 10px;
     break-after: avoid;
     page-break-after: avoid;
   }
@@ -1953,5 +2004,21 @@ a { color: inherit; }
 
   a { color: #000; text-decoration: underline; }
 
-  @page { margin: 14mm; }
+    /* The footer sits in the page margin, not in the content area, so it can
+     never overlap a line of text. A fixed element would have to be positioned
+     inside the content box and would clip whatever lands on its last line. */
+  @page {
+    margin: 14mm 14mm 24mm;
+
+    @bottom-left {
+      content: "erdalbirinci.github.io/SokeriGames \00b7\00a0SOKERI v1.0";
+      vertical-align: top;
+      padding-top: 3mm;
+      border-top: 0.5pt solid #bbb;
+      font-family: monospace, monospace;
+      font-size: 7pt;
+      letter-spacing: 0.05em;
+      color: #444;
+    }
+  }
 }
