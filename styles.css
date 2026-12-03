@@ -953,8 +953,15 @@ a { color: inherit; }
   overflow-x: auto;
   overflow-y: hidden;
   scrollbar-width: thin;
-  scrollbar-color: rgba(246, 242, 233, 0.25) transparent;
+  scrollbar-color: rgba(255, 182, 72, 0.35) transparent;
 }
+.band-scroll::-webkit-scrollbar { height: 6px; }
+.band-scroll::-webkit-scrollbar-track { background: transparent; }
+.band-scroll::-webkit-scrollbar-thumb {
+  border-radius: 99px;
+  background: rgba(255, 182, 72, 0.35);
+}
+.band-scroll::-webkit-scrollbar-thumb:hover { background: rgba(255, 182, 72, 0.55); }
 .band-svg { display: block; width: 100%; height: auto; }
 
 .grid-line { stroke: rgba(246, 242, 233, 0.08); stroke-width: 1; }
@@ -1520,11 +1527,31 @@ a { color: inherit; }
   .prose table { display: block; overflow-x: auto; white-space: nowrap; }
   .prose td { white-space: normal; min-width: 160px; }
   .band-svg { min-height: 0; }
+
+  /* On a phone the chart panel runs edge to edge, so the trace gets the whole
+     screen instead of the narrow slice left inside the page gutter. */
+  .band-figure {
+    margin-inline: calc(var(--pad) * -1);
+    padding-inline: var(--pad);
+    border-inline: 0;
+    border-radius: 0;
+  }
+  .legal-row {
+    display: grid;
+    gap: 4px;
+    font-size: 10px;
+    letter-spacing: 0.06em;
+  }
+  /* Stacked lines don't need dot separators dangling at either end. */
+  .legal-row .sep { display: none; }
 }
 
 @media (max-width: 400px) {
   .hero h1 { font-size: clamp(2.5rem, 11.5vw, 3rem); }
   .brand-name { font-size: 20px; }
+  /* Keep the eyebrow on one line at 320 instead of leaving "type 1 diabetes"
+     orphaned on a second row. */
+  .eyebrow { font-size: 9.5px; letter-spacing: 0.09em; }
 }
 
 @media (hover: none) {
