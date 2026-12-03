@@ -7,13 +7,18 @@
 <!--
   Source for assets/img/og-sokeri.jpg (the 1200x630 social preview).
 
+  It lives in _build/ so the published site never serves it: GitHub Pages runs
+  Jekyll, and Jekyll skips folders that start with an underscore. Asset paths
+  here are therefore ../assets/... rather than assets/...
+
   How it is rendered:
     1. Open this file at a 1200x693 viewport (the extra 63px at the top is a
        strip that gets cropped away, because screen capture tools draw their
        own overlay in the top-left corner).
     2. Take a full-page screenshot: it comes out 1200x693.
     3. Crop 63px off the top, so the result is 1200x630.
-    4. Export as JPEG, quality ~88, then save it as assets/img/og-sokeri.jpg.
+    4. Export as JPEG, quality ~88, then save it to the repo's
+       assets/img/og-sokeri.jpg.
 
   Change the copy here, repeat the steps, and the preview card is updated.
   Nothing on the site links to this page; it is a build source, not a page.
@@ -21,15 +26,15 @@
 <style>
   @font-face {
     font-family: 'Inter'; font-style: normal; font-weight: 300 600; font-display: block;
-    src: url('assets/fonts/inter-latin.woff2') format('woff2');
+    src: url('../assets/fonts/inter-latin.woff2') format('woff2');
   }
   @font-face {
     font-family: 'Space Grotesk'; font-style: normal; font-weight: 500 700; font-display: block;
-    src: url('assets/fonts/space-grotesk-latin.woff2') format('woff2');
+    src: url('../assets/fonts/space-grotesk-latin.woff2') format('woff2');
   }
   @font-face {
     font-family: 'JetBrains Mono'; font-style: normal; font-weight: 400 600; font-display: block;
-    src: url('assets/fonts/jetbrains-mono-latin.woff2') format('woff2');
+    src: url('../assets/fonts/jetbrains-mono-latin.woff2') format('woff2');
   }
   * { box-sizing: border-box; margin: 0; }
   html, body { width: 1200px; height: 693px; overflow: hidden; }
@@ -42,7 +47,7 @@
   .shot {
     position: absolute;
     inset: 0;
-    background: url('assets/img/hypodash-play.png') center / cover no-repeat;
+    background: url('../assets/img/hypodash-play.png') center / cover no-repeat;
     filter: saturate(0.9);
     opacity: 0.42;
   }
