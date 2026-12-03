@@ -1961,6 +1961,17 @@ a { color: inherit; }
   }
   /* Chart labels are SVG fills, so the black-ink rule does not reach them. */
   .band-figure svg text { fill: #222 !important; }
+  /* The chart keeps its meaning without its palette: the target band prints as
+     a light grey wash, the markers and their rules as black ink. */
+  .band-figure .zone {
+    fill: #f1f1f1 !important;
+    stroke: #c8c8c8 !important;
+  }
+  .band-figure .zone-edge { stroke: #a0a0a0 !important; }
+  .band-figure .marker-dot,
+  .band-figure .marker-dot.is-low { fill: #000 !important; }
+  .band-figure .marker-line { stroke: #000 !important; }
+  .band-note.warn { border-top-color: #000 !important; }
   /* The monogram is a filled disc on screen; without its fill it reads as a
      stray pair of letters beside the paragraph. */
   .signature-avatar { display: none; }
