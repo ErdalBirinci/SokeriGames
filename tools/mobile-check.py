@@ -2,6 +2,10 @@
 """Responsive checks for every page at phone widths.
 
     python tools/mobile-check.py
+    python tools/mobile-check.py --self-test
+
+The self-test drives a small fixture with known violations through the same
+browser audit and fails if any of them is not reported.
 
 Serves the site to headless Chrome, opens every root and games/*.html page in a
 320, 390 and 768 CSS-pixel viewport, opens every <details> disclosure, and
@@ -301,6 +305,122 @@ def parse_result(dom: str) -> dict:
     return json.loads(payload)
 
 
+def audit_pages(chrome: str, root: str, pages: list[str], widths: list[int], budget: int, timeout: int) -> dict:
+    """Run the browser audit and return its parsed result. Raises RuntimeError on failure."""
+    work = tempfile.mkdtemp(prefix="mobile-check-")
+    profile = os.path.join(work, "chrome")
+    server = SiteServer(root, build_harness(pages, widths))
+    try:
+        threading.Thread(target=server.serve_forever, daemon=True).start()
+        url = f"http://127.0.0.1:{server.port}{HARNESS}"
+        command = [
+            chrome,
+            "--headless=new",
+            "--disable-gpu",
+            "--disable-extensions",
+            "--no-first-run",
+            "--no-default-browser-check",
+            f"--user-data-dir={profile}",
+            "--window-size=1100,1000",
+            f"--virtual-time-budget={budget}",
+            "--dump-dom",
+            url,
+        ]
+        try:
+            run = subprocess.run(command, capture_output=True, text=True, timeout=timeout)
+        except subprocess.TimeoutExpired:
+            raise RuntimeError(f"Chrome did not finish within {timeout}s; try a larger --budget") from None
+        if run.returncode != 0:
+            detail = (run.stderr or "").strip().splitlines()
+            raise RuntimeError(detail[-1] if detail else f"Chrome exited {run.returncode}")
+        try:
+            results = parse_result(run.stdout)
+        except (ValueError, json.JSONDecodeError) as error:
+            raise RuntimeError(str(error)) from None
+        if "__error" in results:
+            raise RuntimeError("browser audit failed: " + results["__error"])
+        return results
+    finally:
+        server.shutdown()
+        server.server_close()
+        shutil.rmtree(work, ignore_errors=True)
+
+
+SELF_TEST_HTML = """<!doctype html>
+<meta charset="utf-8">
+<title>mobile-check self-test</title>
+<style>
+  body { margin: 0; overflow-x: hidden; font: 16px/1.4 sans-serif; }
+  main { position: relative; }
+  .wide { width: 420px; height: 20px; }
+  .tiny { display: inline-block; padding: 0; font-size: 10px; }
+  .good { width: 48px; height: 48px; }
+  .one, .two { position: absolute; top: 160px; width: 100px; height: 40px; }
+  .one { left: 10px; }
+  .two { left: 60px; }
+</style>
+<main>
+  <div class="wide">wide</div>
+  <p>An <a href="#">inline prose link</a> is exempt.</p>
+  <a class="tiny" href="#">tiny</a>
+  <button class="good">Good</button>
+  <button class="one">One</button>
+  <button class="two">Two</button>
+</main>
+"""
+
+
+def run_self_test(chrome: str, budget: int, timeout: int) -> int:
+    """Run a known-bad fixture through the real audit and assert it is caught."""
+    with tempfile.TemporaryDirectory(prefix="mobile-check-selftest-") as root:
+        with open(os.path.join(root, "selftest.html"), "w", encoding="utf-8") as handle:
+            handle.write(SELF_TEST_HTML)
+        try:
+            results = audit_pages(chrome, root, ["selftest.html"], [320], budget, timeout)
+        except RuntimeError as error:
+            print(f"self-test failed: {error}")
+            return 1
+
+    result = results.get("selftest.html", {}).get("320")
+    if not result:
+        print("self-test failed: the fixture produced no result at 320px")
+        return 1
+
+    problems = []
+    wide = [item for item in result.get("overflow", []) if item.get("el") == "div.wide"]
+    if not wide:
+        problems.append("the 420px box past the viewport was not reported (body hides horizontal overflow)")
+
+    tiny = [item for item in result.get("targets", []) if item.get("el") == "a.tiny"]
+    if not tiny:
+        problems.append("the 15.6x14px link was not reported")
+
+    overlaps = result.get("overlap", [])
+    if not any(
+        "button.one" in item["a"] + item["b"] and "button.two" in item["a"] + item["b"]
+        for item in overlaps
+    ):
+        problems.append("the overlapping buttons were not reported")
+
+    if any(item.get("el") == "button.good" for item in result.get("targets", [])):
+        problems.append("the 48x48 button was wrongly reported")
+    if any("inline prose link" in item.get("text", "") for item in result.get("targets", [])):
+        problems.append("the inline prose link was wrongly reported")
+
+    if problems:
+        print("self-test failed:")
+        for problem in problems:
+            print(f"  - {problem}")
+        return 1
+
+    tiny_size = f"{tiny[0]['w']}x{tiny[0]['h']}"
+    print(
+        "self-test ok: caught past-edge overflow (body overflow hidden), "
+        f"a {tiny_size} target and overlapping buttons; inline prose link and 48x48 button passed"
+    )
+    return 0
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Check every page at phone widths.")
     parser.add_argument("--chrome", help="path to the Chrome binary")
@@ -309,7 +429,12 @@ def main() -> int:
     parser.add_argument("--widths", default="320,390,768", help="comma separated CSS widths")
     parser.add_argument("--budget", type=int, default=30000, help="virtual time budget in ms")
     parser.add_argument("--timeout", type=int, default=120, help="real timeout in seconds")
+    parser.add_argument("--self-test", action="store_true", help="run the built-in failure fixture and exit")
     args = parser.parse_args()
+
+    chrome = find_chrome(args.chrome)
+    if args.self_test:
+        return run_self_test(chrome, args.budget, args.timeout)
 
     try:
         widths = [int(part) for part in args.widths.split(",") if part.strip()]
@@ -326,46 +451,10 @@ def main() -> int:
     if missing:
         sys.exit("missing page(s): " + ", ".join(missing))
 
-    chrome = find_chrome(args.chrome)
-    work = tempfile.mkdtemp(prefix="mobile-check-")
-    profile = os.path.join(work, "chrome")
-    server = SiteServer(root, build_harness(pages, widths))
-    threading.Thread(target=server.serve_forever, daemon=True).start()
-    url = f"http://127.0.0.1:{server.port}{HARNESS}"
-    command = [
-        chrome,
-        "--headless=new",
-        "--disable-gpu",
-        "--disable-extensions",
-        "--no-first-run",
-        "--no-default-browser-check",
-        f"--user-data-dir={profile}",
-        "--window-size=1100,1000",
-        f"--virtual-time-budget={args.budget}",
-        "--dump-dom",
-        url,
-    ]
     try:
-        run = subprocess.run(command, capture_output=True, text=True, timeout=args.timeout)
-    except subprocess.TimeoutExpired:
-        server.shutdown()
-        shutil.rmtree(work, ignore_errors=True)
-        sys.exit(f"Chrome did not finish within {args.timeout}s; try a larger --budget")
-    finally:
-        server.shutdown()
-
-    try:
-        if run.returncode != 0:
-            detail = (run.stderr or "").strip().splitlines()
-            raise ValueError(detail[-1] if detail else f"Chrome exited {run.returncode}")
-        results = parse_result(run.stdout)
-    except (ValueError, json.JSONDecodeError) as error:
-        shutil.rmtree(work, ignore_errors=True)
+        results = audit_pages(chrome, root, pages, widths, args.budget, args.timeout)
+    except RuntimeError as error:
         sys.exit(f"mobile check failed: {error}")
-    shutil.rmtree(work, ignore_errors=True)
-
-    if "__error" in results:
-        sys.exit("browser audit failed: " + results["__error"])
 
     failed = 0
     details = []
