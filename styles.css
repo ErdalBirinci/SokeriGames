@@ -1941,7 +1941,12 @@ a { color: inherit; }
 
   /* The glucose curve is drawn by animating stroke-dashoffset on scroll; on
      paper the animation never runs, so the trace stays dashed out of sight. */
-  .band-curve { stroke-dashoffset: 0 !important; }
+  .band-curve {
+    stroke-dashoffset: 0 !important;
+    /* The trace is painted with a four-colour gradient; on paper it becomes the
+       same black ink as the rest of the chart. */
+    stroke: #000 !important;
+  }
   /* The phone breakpoint pins the chart to 820px so it can be swiped; on a
      710px-wide printable column that runs off the right edge of the paper. */
   .band-scroll {
