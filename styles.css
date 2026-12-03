@@ -1880,7 +1880,16 @@ a { color: inherit; }
 }
 
 @media print {
-  body { background: #fff; color: #000; }
+  /* The dark theme is a screen thing. `color-scheme: dark` also paints the page
+     canvas dark, and `.legal-page` sets a background with a class selector that
+     outranks a plain `body` rule, so both have to be undone by name. */
+  :root { color-scheme: light; }
+  html,
+  body,
+  .legal-page {
+    background: #fff !important;
+    color: #000;
+  }
   body::before,
   .grain,
   .progress,
@@ -1892,11 +1901,57 @@ a { color: inherit; }
   .toc,
   .legal-foot,
   .picker-sec { display: none !important; }
-  .edu-game { break-inside: avoid; page-break-inside: avoid; background: none; }
-  .legal-summary { border-left-color: #000; }
+
+  /* Every ink on the page goes black; the stylesheet otherwise keeps light text
+     for elements that sit outside `.prose` (the page title, the summary, the
+     worksheet cards). */
+  *,
+  *::before,
+  *::after { color: #000 !important; }
+
   .wrap { max-width: none; }
-  .prose p,
-  .prose li,
-  .prose td { color: #000; }
-  a { color: #000; }
+  .legal-head { padding-top: 0; }
+  .legal-grid {
+    grid-template-columns: minmax(0, 1fr);
+    padding-top: 0;
+    /* The bottom gutter is the whole reason a blank sheet follows the last one. */
+    padding-bottom: 0;
+  }
+  .prose > :last-child { margin-bottom: 0 !important; }
+  .legal-summary { border-left-color: #000; }
+
+  .edu-game {
+    break-inside: avoid;
+    page-break-inside: avoid;
+    margin-bottom: 8px;
+    padding: 9px 12px;
+    background: none;
+    border: 1px solid #c8c8c8;
+    border-left: 3px solid #000;
+  }
+  .edu-head { margin-bottom: 3px; }
+  .edu-head h3 { font-size: 1.02rem; }
+  .edu-game > p { margin-bottom: 4px; font-size: 0.88rem; }
+  .edu-link { margin-bottom: 5px !important; }
+  .edu-game ul { gap: 1px; }
+  .edu-game li { font-size: 0.86rem; }
+
+  .note {
+    background: #f4f4f4;
+    border: 1px solid #d6d6d6;
+    border-left: 3px solid #000;
+  }
+
+  /* A section title must not sit alone at the foot of a sheet. */
+  .prose h2 {
+    margin-top: 16px;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+  .prose h2:first-child { margin-top: 0; }
+  .legal-head h1 { font-size: 2.1rem; }
+
+  a { color: #000; text-decoration: underline; }
+
+  @page { margin: 14mm; }
 }

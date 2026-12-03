@@ -1,3 +1,6 @@
 .freebuff/
 .DS_Store
 Thumbs.db
+
+# local verification screenshots
+_checks/
