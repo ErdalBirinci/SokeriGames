@@ -1905,6 +1905,54 @@ a { color: inherit; }
   .legal-foot,
   .picker-sec { display: none !important; }
 
+  /* Paper is not a screen: the landing page is a long scroll, and printed at
+     screen rhythm it wastes sheets. Tighten the vertical spacing and give the
+     screenshots a letterbox crop so more of the catalogue fits on one side. */
+  .hero { padding-top: 0; }
+  .hero h1 { margin-top: 6px; font-size: 2.2rem; }
+  .hero-lede { margin-top: 10px; font-size: 0.9rem; line-height: 1.5; }
+  /* Screen sections breathe with ~50pt of padding each side; on paper that is
+     most of a sheet of white space across the page. */
+  .section,
+  .sec { padding-top: 12px !important; padding-bottom: 12px !important; }
+  .sec-head { margin-bottom: 8px; gap: 16px; }
+  .sec-head h2 { margin-top: 4px; font-size: 1.5rem; }
+  .sec-lede { font-size: 0.85rem; line-height: 1.45; }
+  /* A two-column grid fragments badly on paper — Chrome clips the top of the
+     next row — so print lays the cards out as a single column of wide rows:
+     screenshot on the left, text on the right. */
+  .games-grid {
+    display: block;
+  }
+  .card {
+    display: flex;
+    flex-direction: row;
+    margin-bottom: 8px;
+  }
+  .card-media,
+  .card--pair .card-media,
+  .card--square .card-media {
+    flex: 0 0 32%;
+    width: 32%;
+    height: 132px;
+    aspect-ratio: auto;
+  }
+  .card-body { flex: 1; padding: 7px 10px 8px; }
+
+  /* The glucose curve is drawn by animating stroke-dashoffset on scroll; on
+     paper the animation never runs, so the trace stays dashed out of sight. */
+  .band-curve { stroke-dashoffset: 0 !important; }
+  /* The monogram is a filled disc on screen; without its fill it reads as a
+     stray pair of letters beside the paragraph. */
+  .signature-avatar { display: none; }
+  .band-figure svg { max-height: 240px; }
+  .card h3 { font-size: 0.92rem; }
+  .card p { margin-bottom: 3px; font-size: 0.76rem; line-height: 1.38; }
+  .card-meta { margin-bottom: 3px; font-size: 0.64rem; }
+  .card .chips { gap: 1px 8px; margin: 2px 0 4px; font-size: 0.7rem; }
+  .card .btn { padding: 2px 6px; font-size: 0.72rem; }
+  .card .btn svg { width: 10px; height: 10px; }
+
   /* Every ink on the page goes black; the stylesheet otherwise keeps light text
      for elements that sit outside `.prose` (the page title, the summary, the
      worksheet cards). Gradient-clipped headlines have no fill at all once the
@@ -2011,7 +2059,7 @@ a { color: inherit; }
     margin: 14mm 14mm 24mm;
 
     @bottom-left {
-      content: "erdalbirinci.github.io/SokeriGames \00b7\00a0SOKERI v1.0";
+      content: "erdalbirinci.github.io/SokeriGames \00b7\00a0SOKERI v1.0 \00b7\00a0" counter(page) " / " counter(pages);
       vertical-align: top;
       padding-top: 3mm;
       border-top: 0.5pt solid #bbb;
