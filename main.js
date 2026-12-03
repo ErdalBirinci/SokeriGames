@@ -381,3 +381,120 @@
   if (motionQuery.addEventListener) motionQuery.addEventListener('change', onMotionChange);
   else if (motionQuery.addListener) motionQuery.addListener(onMotionChange);
 })();
+
+/* ==========================================================================
+   Picker — three questions, one game. Progressive: the section stays hidden
+   when this file does not run.
+   ========================================================================== */
+
+(function () {
+  'use strict';
+
+  var section = document.getElementById('picker');
+  var form = document.getElementById('picker-form');
+  var out = document.getElementById('picker-result');
+  if (!section || !form || !out) return;
+
+  var GAMES = {
+    hypodash: {
+      name: 'HypoDash',
+      url: 'https://erdalbirinci.github.io/HypoDash/',
+      why: 'Sixty seconds, both ends of the band, no reading required. The closest thing here to an arcade cabinet.'
+    },
+    pancreas: {
+      name: 'Pancreas Inc.',
+      url: 'https://erdalbirinci.github.io/PancreasINC/play.html',
+      why: 'Quick shifts, no timer, and a whole factory to keep alive. Reactions help, but the day is won by planning.'
+    },
+    sokerdeck: {
+      name: 'SokerDeck',
+      url: 'https://erdalbirinci.github.io/SokerDeck/',
+      why: 'A deckbuilder with no clock. You can sit with a hand for as long as you like and still lose to a bad draw.'
+    },
+    carbguessr: {
+      name: 'CarbGuessr',
+      url: 'https://erdalbirinci.github.io/CarbGuessr/',
+      why: 'Twenty plates, two numbers each, and a reveal that explains the trap. Ten minutes is a full run.'
+    },
+    '3am': {
+      name: '3 A.M. Compression Low',
+      url: 'https://3-a-m-compression-low-3b7czk.freebuff.site/',
+      why: 'A pass-and-play card game for two to five people on one phone. It is about the room, not the score.'
+    },
+    sokeripet: {
+      name: 'SokeriPet',
+      url: 'https://erdalbirinci.github.io/SokeriPet/',
+      why: 'A Chrome side-panel pet that reads one number while you work. Nothing to win, nothing to time.'
+    }
+  };
+
+  function read(name) {
+    var checked = form.querySelector('input[name="' + name + '"]:checked');
+    return checked ? checked.value : '';
+  }
+
+  function choose(time, company, mood) {
+    if (company === 'together') return '3am';
+    if (mood === 'background') return 'sokeripet';
+    if (mood === 'react') return time === 'minute' ? 'hypodash' : 'pancreas';
+    return time === 'evening' ? 'sokerdeck' : 'carbguessr';
+  }
+
+  function render() {
+    var key = choose(read('time'), read('company'), read('mood'));
+    var game = GAMES[key];
+    if (!game) return;
+
+    out.textContent = '';
+
+    var label = document.createElement('p');
+    label.className = 'picker-label';
+    label.textContent = 'Your game';
+
+    var title = document.createElement('h3');
+    title.textContent = game.name;
+
+    var why = document.createElement('p');
+    why.textContent = game.why;
+
+    var link = document.createElement('a');
+    link.className = 'btn btn-primary';
+    link.href = game.url;
+    link.target = '_blank';
+    link.rel = 'noopener';
+    link.textContent = 'Play ' + game.name;
+
+    out.appendChild(label);
+    out.appendChild(title);
+    out.appendChild(why);
+    out.appendChild(link);
+  }
+
+  section.hidden = false;
+  form.addEventListener('change', render);
+  render();
+})();
+
+/* ==========================================================================
+   Legal pages — the table of contents is open on desktop, folded on phones.
+   ========================================================================== */
+
+(function () {
+  'use strict';
+
+  var tocs = document.querySelectorAll('details.toc');
+  if (!tocs.length) return;
+
+  var wide = window.matchMedia('(min-width: 901px)');
+
+  function apply() {
+    for (var i = 0; i < tocs.length; i++) {
+      if (wide.matches) tocs[i].setAttribute('open', '');
+      else tocs[i].removeAttribute('open');
+    }
+  }
+
+  apply();
+  if (wide.addEventListener) wide.addEventListener('change', apply);
+  else if (wide.addListener) wide.addListener(apply);
+})();

@@ -51,8 +51,9 @@
   </div>
 
   <div class="wrap legal-grid">
-    <nav class="toc" aria-label="On this page">
-      <p>On this page</p>
+    <details class="toc">
+      <summary>On this page</summary>
+      <nav aria-label="On this page">
       <ol>
         <li><a href="#summary">In short</a></li>
         <li><a href="#what">What this is</a></li>
@@ -66,7 +67,8 @@
         <li><a href="#liability">Accuracy and liability</a></li>
         <li><a href="#contact">Reporting a problem</a></li>
       </ol>
-    </nav>
+      </nav>
+    </details>
 
     <div class="prose">
       <h2 id="summary">1. In short</h2>
@@ -79,16 +81,16 @@
       </ul>
 
       <h2 id="what">2. What this is — and what it is not</h2>
-      <table>
-        <thead>
-          <tr><th scope="col">It is</th><th scope="col">It is not</th></tr>
+      <table role="table">
+        <thead role="rowgroup">
+          <tr role="row"><th scope="col" role="columnheader">It is</th><th scope="col" role="columnheader">It is not</th></tr>
         </thead>
-        <tbody>
-          <tr><td>A set of free browser games</td><td>A medical device or a piece of medical software</td></tr>
-          <tr><td>A way to talk about type 1 diabetes</td><td>A source of diagnosis, treatment or dosing advice</td></tr>
-          <tr><td>Fiction that borrows glucose as a game mechanic</td><td>A continuous glucose monitor, meter, pump or bolus calculator</td></tr>
-          <tr><td>An empathy tool for partners, families and friends</td><td>A therapy, a treatment programme or a clinical intervention</td></tr>
-          <tr><td>Something you can read the source of</td><td>A substitute for your care team, your emergency plan or your own judgement</td></tr>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell">A set of free browser games</td><td role="cell">A medical device or a piece of medical software</td></tr>
+          <tr role="row"><td role="cell">A way to talk about type 1 diabetes</td><td role="cell">A source of diagnosis, treatment or dosing advice</td></tr>
+          <tr role="row"><td role="cell">Fiction that borrows glucose as a game mechanic</td><td role="cell">A continuous glucose monitor, meter, pump or bolus calculator</td></tr>
+          <tr role="row"><td role="cell">An empathy tool for partners, families and friends</td><td role="cell">A therapy, a treatment programme or a clinical intervention</td></tr>
+          <tr role="row"><td role="cell">Something you can read the source of</td><td role="cell">A substitute for your care team, your emergency plan or your own judgement</td></tr>
         </tbody>
       </table>
 
@@ -134,41 +136,41 @@
       </p>
 
       <h2 id="per-game">5. Notes per game</h2>
-      <table>
-        <thead>
-          <tr><th scope="col">Game</th><th scope="col">What to keep in mind</th></tr>
+      <table role="table">
+        <thead role="rowgroup">
+          <tr role="row"><th scope="col" role="columnheader">Game</th><th scope="col" role="columnheader">What to keep in mind</th></tr>
         </thead>
-        <tbody>
-          <tr>
-            <td>HypoDash</td>
-            <td>A reflex arcade game with a fictional glucose bar. It is not a CGM, and its carbs, gates and drain rates are game values.</td>
+        <tbody role="rowgroup">
+          <tr role="row">
+            <td role="cell">HypoDash</td>
+            <td role="cell">A reflex arcade game with a fictional glucose bar. It is not a CGM, and its carbs, gates and drain rates are game values.</td>
           </tr>
-          <tr>
-            <td>SokerDeck</td>
-            <td>A deckbuilder in which “insulin” is a game resource and “stability” is hit points. Neither maps to units, doses or physiology.</td>
+          <tr role="row">
+            <td role="cell">SokerDeck</td>
+            <td role="cell">A deckbuilder in which “insulin” is a game resource and “stability” is hit points. Neither maps to units, doses or physiology.</td>
           </tr>
-          <tr>
-            <td>SokeriPet</td>
-            <td>
+          <tr role="row">
+            <td role="cell">SokeriPet</td>
+            <td role="cell">
               A Chrome extension game. If you connect a feed, it reads at most one glucose value and a timestamp from a
               Nightscout address you enter yourself. It never writes to a sensor, pump or app, never advises, and never
               replaces a monitor. Nightscout and your CGM are separate third-party systems with their own terms.
             </td>
           </tr>
-          <tr>
-            <td>CarbGuessr</td>
-            <td>A quiz about estimating net carbs and the speed of a rise. Plates, portions and values are illustrative; food photography is not a label.</td>
+          <tr role="row">
+            <td role="cell">CarbGuessr</td>
+            <td role="cell">A quiz about estimating net carbs and the speed of a rise. Plates, portions and values are illustrative; food photography is not a label.</td>
           </tr>
-          <tr>
-            <td>3 A.M. Compression Low</td>
-            <td>
+          <tr role="row">
+            <td role="cell">3 A.M. Compression Low</td>
+            <td role="cell">
               A card game about the people around someone with type 1 diabetes. Several options are deliberately poor,
               and no option is a recommendation. It is not a guide to supporting anyone in a real emergency.
             </td>
           </tr>
-          <tr>
-            <td>Pancreas Inc.</td>
-            <td>
+          <tr role="row">
+            <td role="cell">Pancreas Inc.</td>
+            <td role="cell">
               A satire. The company, budgets, share price and “Code Red” events are fictional and are not a model of
               real physiology or of real diabetes management.
             </td>

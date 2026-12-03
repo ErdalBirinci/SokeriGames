@@ -50,8 +50,9 @@
   </div>
 
   <div class="wrap legal-grid">
-    <nav class="toc" aria-label="On this page">
-      <p>On this page</p>
+    <details class="toc">
+      <summary>On this page</summary>
+      <nav aria-label="On this page">
       <ol>
         <li><a href="#site">This site</a></li>
         <li><a href="#artwork">Screenshots</a></li>
@@ -61,7 +62,8 @@
         <li><a href="#trademarks">Trademarks</a></li>
         <li><a href="#notice">Reporting infringement</a></li>
       </ol>
-    </nav>
+      </nav>
+    </details>
 
     <div class="prose">
       <h2 id="site">1. This site</h2>
@@ -100,22 +102,22 @@
 
       <h2 id="typefaces">3. Typefaces</h2>
       <p>All three families are self-hosted from this domain. No font is requested from a third-party server.</p>
-      <table>
-        <thead>
-          <tr><th scope="col">Family</th><th scope="col">Licence</th></tr>
+      <table role="table">
+        <thead role="rowgroup">
+          <tr role="row"><th scope="col" role="columnheader">Family</th><th scope="col" role="columnheader">Licence</th></tr>
         </thead>
-        <tbody>
-          <tr>
-            <td>Inter</td>
-            <td>SIL Open Font License 1.1, © The Inter Project Authors. Used unmodified for interface text.</td>
+        <tbody role="rowgroup">
+          <tr role="row">
+            <td role="cell">Inter</td>
+            <td role="cell">SIL Open Font License 1.1, © The Inter Project Authors. Used unmodified for interface text.</td>
           </tr>
-          <tr>
-            <td>Space Grotesk</td>
-            <td>SIL Open Font License 1.1, © The Space Grotesk Project Authors. Used unmodified for display text.</td>
+          <tr role="row">
+            <td role="cell">Space Grotesk</td>
+            <td role="cell">SIL Open Font License 1.1, © The Space Grotesk Project Authors. Used unmodified for display text.</td>
           </tr>
-          <tr>
-            <td>JetBrains Mono</td>
-            <td>SIL Open Font License 1.1, © The JetBrains Mono Project Authors. Used unmodified for labels, counters and table headers.</td>
+          <tr role="row">
+            <td role="cell">JetBrains Mono</td>
+            <td role="cell">SIL Open Font License 1.1, © The JetBrains Mono Project Authors. Used unmodified for labels, counters and table headers.</td>
           </tr>
         </tbody>
       </table>
@@ -128,17 +130,17 @@
       <p>
         Each game lives in its own repository and carries its own licence. Status checked on 2 December 2026:
       </p>
-      <table>
-        <thead>
-          <tr><th scope="col">Game</th><th scope="col">Declared licence</th></tr>
+      <table role="table">
+        <thead role="rowgroup">
+          <tr role="row"><th scope="col" role="columnheader">Game</th><th scope="col" role="columnheader">Declared licence</th></tr>
         </thead>
-        <tbody>
-          <tr><td><a href="https://github.com/ErdalBirinci/HypoDash" target="_blank" rel="noopener">HypoDash</a></td><td>No licence file declared. Absent an explicit licence, the default is all rights reserved by the author.</td></tr>
-          <tr><td><a href="https://github.com/ErdalBirinci/SokerDeck" target="_blank" rel="noopener">SokerDeck</a></td><td>No licence file declared. Absent an explicit licence, the default is all rights reserved by the author.</td></tr>
-          <tr><td><a href="https://github.com/ErdalBirinci/SokeriPet" target="_blank" rel="noopener">SokeriPet</a></td><td>MIT License.</td></tr>
-          <tr><td><a href="https://github.com/ErdalBirinci/CarbGuessr" target="_blank" rel="noopener">CarbGuessr</a></td><td>MIT License.</td></tr>
-          <tr><td><a href="https://github.com/ErdalBirinci/3AMComp" target="_blank" rel="noopener">3 A.M. Compression Low</a></td><td>Custom licence declared in the repository ("Other" on GitHub). Read the repository for the exact terms.</td></tr>
-          <tr><td><a href="https://github.com/ErdalBirinci/PancreasINC" target="_blank" rel="noopener">Pancreas Inc.</a></td><td>MIT License.</td></tr>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://github.com/ErdalBirinci/HypoDash" target="_blank" rel="noopener">HypoDash</a></td><td role="cell">No licence file declared. Absent an explicit licence, the default is all rights reserved by the author.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://github.com/ErdalBirinci/SokerDeck" target="_blank" rel="noopener">SokerDeck</a></td><td role="cell">No licence file declared. Absent an explicit licence, the default is all rights reserved by the author.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://github.com/ErdalBirinci/SokeriPet" target="_blank" rel="noopener">SokeriPet</a></td><td role="cell">MIT License.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://github.com/ErdalBirinci/CarbGuessr" target="_blank" rel="noopener">CarbGuessr</a></td><td role="cell">MIT License.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://github.com/ErdalBirinci/3AMComp" target="_blank" rel="noopener">3 A.M. Compression Low</a></td><td role="cell">Custom licence declared in the repository ("Other" on GitHub). Read the repository for the exact terms.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://github.com/ErdalBirinci/PancreasINC" target="_blank" rel="noopener">Pancreas Inc.</a></td><td role="cell">MIT License.</td></tr>
         </tbody>
       </table>
       <p>
