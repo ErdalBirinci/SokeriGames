@@ -11,6 +11,9 @@
   Jekyll, and Jekyll skips folders that start with an underscore. Asset paths
   here are therefore ../assets/... rather than assets/...
 
+  Do not add a .nojekyll file to the repo root: it switches Jekyll off, and
+  GitHub Pages would then copy this folder into the published site.
+
   How it is rendered:
     1. Open this file at a 1200x693 viewport (the extra 63px at the top is a
        strip that gets cropped away, because screen capture tools draw their
