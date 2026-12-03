@@ -6,14 +6,17 @@
 
 Checks, per page: every internal href/src resolves, title and description
 length, canonical, one h1, image alt text, duplicate ids, target=_blank has
-rel=noopener, and every JSON-LD block parses. Exit code 1 means something to
-fix; the print layout is checked separately by tools/print-check.py.
+rel=noopener, and every JSON-LD block parses. It also checks that the hub's
+offline FAQ matches the non-caching worker in sw.js. Exit code 1 means
+something to fix; the print layout is checked separately by
+tools/print-check.py.
 """
 
 from __future__ import annotations
 
 import argparse
 import glob
+import html
 import json
 import os
 import re
@@ -23,6 +26,7 @@ import urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE_PREFIX = "/SokeriGames/"
+OFFLINE_QUESTION = "Do they work offline or on a school network?"
 
 
 def pages() -> list[str]:
@@ -34,6 +38,92 @@ def pages() -> list[str]:
 def attr(tag: str, name: str) -> str:
     match = re.search(r'\b%s\s*=\s*"([^"]*)"' % name, tag, re.I)
     return match.group(1) if match else ""
+
+
+def plain_text(fragment: str) -> str:
+    return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", fragment))).strip()
+
+
+def check_offline_claim(problems: list[str]) -> None:
+    """Keep the hub's offline copy true while sw.js caches nothing."""
+    index_path = os.path.join(ROOT, "index.html")
+    sw_path = os.path.join(ROOT, "sw.js")
+    if not os.path.isfile(index_path) or not os.path.isfile(sw_path):
+        problems.append("offline contract: index.html or sw.js is missing")
+        return
+
+    with open(index_path, encoding="utf-8", newline="") as handle:
+        page = handle.read().replace("\r\n", "\n")
+    with open(sw_path, encoding="utf-8", newline="") as handle:
+        worker = handle.read().replace("\r\n", "\n")
+
+    if re.search(r"addEventListener\s*\(\s*['\"]fetch['\"]", worker) or re.search(r"caches\.open|cache\.put", worker):
+        problems.append(
+            "offline contract: sw.js now implements an offline layer; update the hub's offline answer and this check"
+        )
+
+    visible = re.search(
+        r"<summary>\s*" + re.escape(OFFLINE_QUESTION) + r"\s*</summary>\s*<p>(.*?)</p>",
+        page,
+        re.I | re.S,
+    )
+    visible_text = plain_text(visible.group(1)) if visible else ""
+
+    jsonld_text = ""
+    for block in re.findall(r'<script type="application/ld\+json">(.*?)</script>', page, re.S):
+        try:
+            data = json.loads(block)
+        except json.JSONDecodeError:
+            continue
+        if not isinstance(data, dict) or data.get("@type") != "FAQPage":
+            continue
+        for entry in data.get("mainEntity", []):
+            if entry.get("name") == OFFLINE_QUESTION:
+                answer = entry.get("acceptedAnswer", {})
+                if isinstance(answer, dict):
+                    jsonld_text = plain_text(answer.get("text", ""))
+                break
+        if jsonld_text:
+            break
+
+    if not visible_text:
+        problems.append("offline contract: no visible offline FAQ answer")
+    if not jsonld_text:
+        problems.append("offline contract: no JSON-LD offline FAQ answer")
+    if visible_text and jsonld_text and visible_text != jsonld_text:
+        problems.append("offline contract: the visible and JSON-LD offline answers differ")
+
+    answer = visible_text or jsonld_text
+    if answer:
+        prefix = "SokerDeck and 3 A.M. keep working once loaded"
+        if not answer.startswith(prefix):
+            problems.append(f'offline contract: answer must start with "{prefix}"')
+        if not re.search(r"this page needs a connection", answer, re.I):
+            problems.append("offline contract: answer must say this page needs a connection")
+        if re.search(
+            r"this page[^.]{0,120}?(keep working|works? offline|runs? offline|plays? offline|no connection)",
+            answer,
+            re.I,
+        ):
+            problems.append("offline contract: answer still claims this page works offline")
+
+        offline_part = re.split(r"this page needs a connection", answer, maxsplit=1, flags=re.I)[0]
+        for game in ("HypoDash", "CarbGuessr", "Pancreas Inc.", "SokeriPet"):
+            if re.search(re.escape(game), offline_part, re.I):
+                problems.append(f"offline contract: {game} appears in the offline sentence")
+            if not re.search(re.escape(game), answer, re.I):
+                problems.append(f"offline contract: answer does not mention {game} as needing a connection")
+
+    craft = re.search(r"<strong>Offline where it matters\.</strong>\s*(.*?)</li>", page, re.I | re.S)
+    craft_text = plain_text(craft.group(1)) if craft else ""
+    if not craft_text:
+        problems.append("offline contract: no craft-list offline claim")
+    else:
+        if "SokerDeck" not in craft_text or "3 A.M." not in craft_text:
+            problems.append("offline contract: craft list must name SokerDeck and 3 A.M.")
+        for game in ("HypoDash", "CarbGuessr", "Pancreas Inc.", "SokeriPet"):
+            if game in craft_text:
+                problems.append(f"offline contract: craft list names {game} as offline")
 
 
 def main() -> int:
@@ -128,6 +218,8 @@ def main() -> int:
                         problems.append(f"{url}: HTTP {response.status}")
             except Exception as error:  # noqa: BLE001
                 problems.append(f"{url}: {error}")
+
+    check_offline_claim(problems)
 
     print(f"{checked} pages, {len(externals)} external links"
           + (" (fetched)" if args.online else " (not fetched; pass --online)"))
