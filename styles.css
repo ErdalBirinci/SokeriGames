@@ -2070,14 +2070,22 @@ a { color: inherit; }
   .prose a,
   .legal-page a { border-bottom-color: #000 !important; text-decoration-color: #000 !important; }
 
-  /* Licences ran to four sheets with a nearly empty last one. On paper only,
-     and only for this page, the prose keeps its type size but tightens the
-     leading, paragraph gaps and table rows so the whole licence text lands on
-     three sheets. */
-  .legal-licences .prose p,
-  .legal-licences .prose li { line-height: 1.56; }
-  .legal-licences .prose p { margin-bottom: 9px; }
-  .legal-licences .prose tr { padding: 5px 0; }
+  /* Legal pages are long-form prose and used to waste a sheet each on wide
+     leading and paragraph gaps. On paper only, the type size stays put while
+     the leading, paragraph gaps and table rows tighten, which drops a sheet per
+     page and keeps the legal set consistent with each other. A paragraph may
+     also run over a sheet boundary again: holding whole paragraphs together
+     left a heading-plus-paragraph pair that could not fit, and that stranded
+     block was what pushed one more nearly empty sheet out of every document. */
+  .legal-page .prose p,
+  .legal-page .prose li {
+    line-height: 1.56;
+    break-inside: auto;
+    page-break-inside: auto;
+  }
+  .legal-page .prose p { margin-bottom: 9px; }
+  .legal-page .prose tr { padding: 3px 0; }
+  .legal-page .prose h2 { margin-top: 6px; }
 
     /* The footer sits in the page margin, not in the content area, so it can
      never overlap a line of text. A fixed element would have to be positioned
