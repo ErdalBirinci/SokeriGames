@@ -1436,6 +1436,12 @@ a { color: inherit; }
 .legal-foot a { color: var(--text-2); text-decoration: none; }
 .legal-foot a:hover { color: var(--amber); }
 
+@media screen and (max-width: 900px) {
+  /* These five navigation links were 11.5px tall in a row of 9px labels.
+     Give each a 24px+ box; the extra height is only used at touch sizes. */
+  .legal-foot a { display: inline-block; padding-block: 7px; }
+}
+
 /* --- card meta ---------------------------------------------------------- */
 
 .card-meta {
