@@ -1,0 +1,16 @@
+{
+  "name": "SOKERI — six games about type 1 diabetes",
+  "short_name": "SOKERI",
+  "description": "Six free browser games about the twenty-four-hour job of type 1 diabetes. No accounts, no trackers, not medical advice.",
+  "lang": "en",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#07070c",
+  "theme_color": "#07070c",
+  "categories": ["games", "education"],
+  "icons": [
+    { "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}

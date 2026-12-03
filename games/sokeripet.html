@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SokeriPet — your glucose curve as a Chrome side-panel pet | SOKERI</title>
+<meta name="description" content="SokeriPet is a pixel-art idle game in Chrome's side panel: every minute in your target band charges a knight's shield. Local by default, never writing back.">
+<meta name="theme-color" content="#07070c">
+<meta name="color-scheme" content="dark">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://erdalbirinci.github.io/SokeriGames/games/sokeripet.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="SOKERI">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="SokeriPet — your glucose curve as a Chrome side-panel pet">
+<meta property="og:description" content="Every minute inside your target band charges a knight's shield. An ambient pixel dungeon for the edge of your screen.">
+<meta property="og:url" content="https://erdalbirinci.github.io/SokeriGames/games/sokeripet.html">
+<meta property="og:image" content="https://erdalbirinci.github.io/SokeriGames/assets/img/sokeripet-arena.png">
+<meta property="og:image:alt" content="Screenshot: the SokeriPet arena on floor 3, a knight with a round shield facing a Gumdrop Slime, with floor and XP counters.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="SokeriPet — your glucose curve as a Chrome side-panel pet">
+<meta name="twitter:description" content="An ambient pixel dungeon that reads one number. Nothing to win, nothing to time.">
+<meta name="twitter:image" content="https://erdalbirinci.github.io/SokeriGames/assets/img/sokeripet-arena.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2307070c'/%3E%3Cpath d='M6 17.2c2.5 0 2.5-5.2 5-5.2s2.5 5.2 5 5.2 2.5-5.2 5-5.2 2.4 3.1 5 3.1' stroke='%23ffb648' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="stylesheet" href="../styles.css?v=4">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoGame",
+  "name": "SokeriPet",
+  "url": "https://erdalbirinci.github.io/SokeriGames/games/sokeripet.html",
+  "description": "A pixel-art idle RPG in Chrome's side panel that turns time in range into a knight's shield and strike power.",
+  "genre": ["Idle", "Role-playing", "Educational"],
+  "gamePlatform": "Google Chrome extension",
+  "playMode": "SinglePlayer",
+  "applicationCategory": "Game",
+  "operatingSystem": "Chrome 116+",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "GBP" },
+  "author": { "@type": "Person", "name": "Erdal Birinci" },
+  "image": "https://erdalbirinci.github.io/SokeriGames/assets/img/sokeripet-arena.png"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "SOKERI", "item": "https://erdalbirinci.github.io/SokeriGames/" },
+    { "@type": "ListItem", "position": 2, "name": "SokeriPet", "item": "https://erdalbirinci.github.io/SokeriGames/games/sokeripet.html" }
+  ]
+}
+</script>
+</head>
+<body class="game-page">
+
+<a class="skip" href="#main">Skip to content</a>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="site-head">
+  <div class="wrap head-in">
+    <a class="brand" href="../index.html" aria-label="SOKERI — back to the collection">
+      <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <circle cx="16" cy="16" r="13" stroke="currentColor" stroke-opacity=".28"/>
+        <path d="M6 17.2c2.5 0 2.5-5.2 5-5.2s2.5 5.2 5 5.2 2.5-5.2 5-5.2 2.4 3.1 5 3.1" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+      </svg>
+      <span class="brand-name">Sokeri<span>.</span></span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Primary">
+      <a href="../index.html#games">The six</a>
+      <a href="../index.html#band">The band</a>
+      <a href="../for-educators.html">Educators</a>
+      <a class="nav-play" href="https://erdalbirinci.github.io/SokeriPet/" target="_blank" rel="noopener">
+        Install guide
+        <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 12L12 4M12 4H5.5M12 4v6.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </nav>
+    <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="nav" aria-label="Open menu">
+      <span aria-hidden="true"></span>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap game-hero">
+    <p class="eyebrow"><span class="dot" aria-hidden="true"></span> The six · 03</p>
+    <h1>SokeriPet</h1>
+    <p class="game-tagline">
+      Your glucose curve is a dungeon. Every minute inside your target band charges a knight's shield and
+      strike power, spent on sugar monsters while you get on with your day. It lives in Chrome's side panel,
+      not in front of you.
+    </p>
+    <div class="game-actions">
+      <a class="btn btn-primary" href="https://erdalbirinci.github.io/SokeriPet/download/SokeriPet-chrome.zip" target="_blank" rel="noopener">
+        Download the extension
+        <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 3v9M4.5 8.5L8 12l3.5-3.5M3 14h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <a class="btn btn-ghost" href="https://erdalbirinci.github.io/SokeriPet/" target="_blank" rel="noopener">Install guide</a>
+      <a class="btn btn-ghost" href="https://github.com/ErdalBirinci/SokeriPet" target="_blank" rel="noopener">Read the source</a>
+      <a class="game-back" href="../index.html#games">← All six games</a>
+    </div>
+    <figure class="game-shot">
+      <img src="../assets/img/sokeripet-arena.webp" srcset="../assets/img/sokeripet-arena-468.webp 468w, ../assets/img/sokeripet-arena.webp 936w" sizes="(max-width: 900px) 92vw, 560px" alt="Screenshot: the SokeriPet arena on floor 3, a knight with a round shield facing a Gumdrop Slime, with the floor and XP counters in the corners." width="936" height="568" decoding="async">
+      <figcaption>SokeriPet, floor 3 — the shield is time in range.</figcaption>
+    </figure>
+  </div>
+
+  <div class="wrap game-body">
+    <dl class="spec">
+      <div><dt>Time</dt><dd>Ambient, no round</dd></div>
+      <div><dt>Players</dt><dd>One</dd></div>
+      <div><dt>Input</dt><dd>None needed</dd></div>
+      <div><dt>Install</dt><dd>Chrome 116+, side panel</dd></div>
+      <div><dt>Data</dt><dd>Local by default</dd></div>
+    </dl>
+
+    <div class="game-cols">
+      <div>
+        <h2>What it teaches</h2>
+        <ul>
+          <li>A background number can help or nag, and the difference is mostly how it is shown.</li>
+          <li>Time in range accumulates slowly — a resource, not a score to chase per minute.</li>
+          <li>Consent: a pet sees one number all day, so it is worth asking which number and why.</li>
+        </ul>
+      </div>
+      <div>
+        <h2>What it flattens</h2>
+        <ul>
+          <li>No alarms, no trend arrows, no urgency: the dungeon is not a CGM.</li>
+          <li>The shield only ever counts minutes inside the band, which no real day does.</li>
+          <li>Nothing is uploaded: local mode reads what you give it and never writes back.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="note">
+      <p><strong>Not a medical device.</strong> SokeriPet reads a number you choose to give it and draws a game around it. It does not alert, advise or monitor, and it is not a substitute for your own alarms.</p>
+    </div>
+
+    <div class="game-faq">
+      <h2>Questions</h2>
+      <details>
+        <summary>Do I have to connect a Nightscout feed?</summary>
+        <p>No. Local mode works on its own; the Nightscout feed is optional and points at an address you choose.</p>
+      </details>
+      <details>
+        <summary>Why is it an extension rather than a website?</summary>
+        <p>A Chrome side panel stays beside whatever you are doing, which is the point: it is ambient. The extension reads one number and never writes to it.</p>
+      </details>
+      <details>
+        <summary>Does it work in browsers other than Chrome?</summary>
+        <p>The side-panel API is a Chromium feature. Chrome 116 or newer is the supported target; Edge may work, Safari and Firefox do not have the same panel.</p>
+      </details>
+    </div>
+
+    <nav aria-label="Other games">
+      <ul class="game-others">
+        <li><a href="hypodash.html">HypoDash</a></li>
+        <li><a href="sokerdeck.html">SokerDeck</a></li>
+        <li><a href="sokeripet.html" aria-current="page">SokeriPet</a></li>
+        <li><a href="carbguessr.html">CarbGuessr</a></li>
+        <li><a href="3am.html">3 A.M. Compression Low</a></li>
+        <li><a href="pancreas-inc.html">Pancreas Inc.</a></li>
+      </ul>
+    </nav>
+  </div>
+</main>
+
+<footer class="slim-foot">
+  <div class="wrap">
+    <span>© 2026 Erdal Birinci · <a href="../index.html">SOKERI</a></span>
+    <span>
+      <a href="../for-educators.html">Educators</a> ·
+      <a href="../medical-disclaimer.html">Medical disclaimer</a> ·
+      <a href="../privacy.html">Privacy</a>
+    </span>
+  </div>
+</footer>
+
+<script src="../main.js?v=4" defer></script>
+</body>
+</html>

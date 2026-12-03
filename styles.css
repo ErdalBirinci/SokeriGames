@@ -1879,6 +1879,352 @@ a { color: inherit; }
   .ticker-toggle { display: none; }
 }
 
+/* --- shared utilities --------------------------------------------------- */
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* --- hub: filtering ----------------------------------------------------- */
+
+.games-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+  margin: 0 0 clamp(18px, 2.4vw, 26px);
+}
+
+.filter-bar {
+  display: flex;
+  flex: 1 1 540px;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 12px 14px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--panel);
+}
+
+.filter-field {
+  display: grid;
+  flex: 1 1 140px;
+  gap: 6px;
+  min-width: 0;
+}
+
+.filter-field > span {
+  font-family: var(--mono);
+  font-size: 9.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.filter-field select,
+.filter-field input {
+  width: 100%;
+  padding: 11px 12px;
+  border: 1px solid var(--line-2);
+  border-radius: 10px;
+  background: #0d0b16;
+  color: var(--text);
+  font: inherit;
+  font-size: 0.92rem;
+}
+
+.filter-field input::placeholder { color: var(--muted); }
+
+.filter-field select:focus-visible,
+.filter-field input:focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 2px;
+}
+
+.filter-count {
+  margin-left: auto;
+  font-family: var(--mono);
+  font-size: 9.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+/* Filtering is a screen affordance: a printout always carries all six. */
+@media screen {
+  .games-grid .card.is-filtered-out { display: none; }
+}
+
+.band-units {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.band-units > span {
+  font-family: var(--mono);
+  font-size: 9.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.linkish {
+  border: 0;
+  padding: 0;
+  background: none;
+  color: var(--amber);
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.filter-empty {
+  margin: 0;
+  padding: 24px;
+  border: 1px dashed var(--line-2);
+  border-radius: 14px;
+  color: var(--text-2);
+  font-size: 0.95rem;
+  text-align: center;
+}
+
+.filter-empty[hidden] { display: none; }
+
+/* --- hub: glucose units ------------------------------------------------- */
+
+.units {
+  display: inline-flex;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--line-2);
+  border-radius: 999px;
+  background: rgba(246, 242, 233, 0.03);
+  vertical-align: middle;
+}
+
+.units button {
+  appearance: none;
+  border: 0;
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.units button:hover { color: var(--text); }
+.units button[aria-pressed="true"] { background: var(--amber); color: var(--ink); font-weight: 600; }
+.units button:focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; }
+
+/* --- game pages --------------------------------------------------------- */
+
+.game-page { background: var(--bg); }
+
+.game-hero { padding: calc(var(--head) + clamp(26px, 5vw, 54px)) 0 0; }
+
+.game-hero h1 {
+  margin: 12px 0 0;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: clamp(2.4rem, 6.4vw, 4.4rem);
+  line-height: 0.98;
+  letter-spacing: -0.04em;
+}
+
+.game-tagline {
+  margin: 16px 0 0;
+  max-width: 56ch;
+  color: var(--text-2);
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+
+.game-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin: 24px 0 30px;
+}
+
+.game-actions .game-back {
+  margin-left: 4px;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.game-actions .game-back:hover { color: var(--text); }
+
+.game-shot {
+  margin: 0 0 clamp(28px, 4vw, 46px);
+  border: 1px solid var(--line-2);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--panel);
+}
+
+.game-shot img { display: block; width: 100%; height: auto; }
+
+.game-shot figcaption {
+  padding: 12px 16px;
+  border-top: 1px solid var(--line);
+  font-family: var(--mono);
+  font-size: 9.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.game-body {
+  display: grid;
+  gap: clamp(26px, 4vw, 44px);
+  padding: 0 0 clamp(40px, 6vw, 76px);
+}
+
+.spec {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(158px, 1fr));
+  gap: 1px;
+  margin: 0;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--line);
+  overflow: hidden;
+}
+
+.spec > div { padding: 14px 16px; background: var(--panel); }
+
+.spec dt {
+  font-family: var(--mono);
+  font-size: 9.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.spec dd { margin: 6px 0 0; font-size: 0.95rem; color: var(--text); }
+
+.game-cols {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: clamp(20px, 4vw, 44px);
+}
+
+.game-cols h2 {
+  margin: 0 0 12px;
+  font-family: var(--display);
+  font-size: 1.2rem;
+  letter-spacing: -0.015em;
+}
+
+.game-cols ul {
+  display: grid;
+  gap: 9px;
+  margin: 0;
+  padding-left: 18px;
+  color: var(--text-2);
+  font-size: 0.95rem;
+  line-height: 1.62;
+}
+
+.game-faq { display: grid; }
+.game-faq h2 { margin: 0 0 6px; font-family: var(--display); font-size: 1.2rem; }
+
+.game-faq details { border-top: 1px solid var(--line-2); }
+.game-faq details:last-of-type { border-bottom: 1px solid var(--line-2); }
+
+.game-faq summary {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 15px 0;
+  color: var(--text);
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+
+.game-faq summary::-webkit-details-marker { display: none; }
+.game-faq summary::after { content: '+'; color: var(--amber); font-family: var(--mono); }
+.game-faq details[open] summary::after { content: '–'; }
+.game-faq p { margin: 0 0 16px; color: var(--text-2); font-size: 0.95rem; line-height: 1.65; }
+
+.game-others { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+
+.game-others a {
+  display: inline-flex;
+  padding: 9px 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--text-2);
+  font-size: 0.85rem;
+  text-decoration: none;
+}
+
+.game-others a:hover { border-color: var(--line-2); color: var(--text); }
+.game-others a[aria-current="page"] { border-color: rgba(255, 182, 72, 0.45); color: var(--amber); }
+
+.slim-foot { padding: 24px 0 44px; border-top: 1px solid var(--line); }
+
+.slim-foot .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px 24px;
+  font-family: var(--mono);
+  font-size: 9.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.slim-foot a { color: var(--text-2); text-decoration: none; }
+.slim-foot a:hover { color: var(--amber); }
+
+@media (max-width: 560px) {
+  .spec { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .filter-count { margin-left: 0; }
+  /* Keep every chip, but stop four rows of them from stretching each card. */
+  .chips { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
+  .chips::-webkit-scrollbar { display: none; }
+  .chips li { flex: 0 0 auto; }
+}
+
+@media print {
+  /* A printed question list is useless without its answers. */
+  details::details-content {
+    display: block !important;
+    content-visibility: visible !important;
+  }
+
+  .games-tools,
+  .filter-empty,
+  .units,
+  .game-actions .game-back { display: none !important; }
+}
+
 @media print {
   /* The dark theme is a screen thing. `color-scheme: dark` also paints the page
      canvas dark, and `.legal-page` sets a background with a class selector that

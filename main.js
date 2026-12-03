@@ -298,16 +298,20 @@
     canvas.width = Math.max(1, Math.round(width * dpr));
     canvas.height = Math.max(1, Math.round(height * dpr));
     gl.viewport(0, 0, canvas.width, canvas.height);
-    gl.uniform1f(uPixel, dpr * 2.1);
+    gl.useProgram(program);
+    if (uPixel) gl.uniform1f(uPixel, dpr * 2.1);
     var aspect = width / Math.max(height, 1);
-    gl.uniform1f(uSpread, Math.max(0.58, Math.min(1.45, aspect / 1.55)));
+    if (uSpread) gl.uniform1f(uSpread, Math.max(0.58, Math.min(1.45, aspect / 1.55)));
     draw(0.001);
   }
 
   function draw(now) {
+    /* Bind before drawing and skip uniforms the driver dropped, so a lost or
+       recycled context degrades to a static field instead of an exception. */
+    gl.useProgram(program);
     gl.clear(gl.COLOR_BUFFER_BIT);
-    gl.uniform1f(uTime, now);
-    gl.uniform2f(uMouse, pointer.x, pointer.y);
+    if (uTime) gl.uniform1f(uTime, now);
+    if (uMouse) gl.uniform2f(uMouse, pointer.x, pointer.y);
     gl.drawArrays(gl.POINTS, 0, count);
   }
 
@@ -497,4 +501,180 @@
   apply();
   if (wide.addEventListener) wide.addEventListener('change', apply);
   else if (wide.addListener) wide.addListener(apply);
+})();
+
+/* ==========================================================================
+   Hub tools — filtering, glucose units, picker state, link hints, offline
+   Everything here is progressive: without it the page still reads and links.
+   ========================================================================== */
+
+(function () {
+  'use strict';
+
+  var script = document.currentScript;
+  var params = new URLSearchParams(window.location.search);
+
+  function saveParam (key, value) {
+    var url = new URL(window.location.href);
+    if (value) url.searchParams.set(key, value);
+    else url.searchParams.delete(key);
+    window.history.replaceState(null, '', url.toString());
+  }
+
+  /* ---------------------------------------------------------------- filter */
+
+  var form = document.getElementById('game-filter');
+  var grid = document.querySelector('.games-grid');
+
+  if (form && grid) {
+    var cards = Array.prototype.slice.call(grid.querySelectorAll('.card'));
+    var qInput = document.getElementById('filter-q');
+    var timeSelect = document.getElementById('filter-time');
+    var whoSelect = document.getElementById('filter-players');
+    var count = document.getElementById('filter-count');
+    var empty = document.getElementById('filter-empty');
+    var reset = document.getElementById('filter-reset');
+
+    function matchesTime (minutes, bucket) {
+      if (!bucket) return true;
+      if (bucket === 'ambient') return minutes === 0;
+      if (bucket === '5') return minutes > 0 && minutes <= 5;
+      return minutes > 5 && minutes <= 15;
+    }
+
+    function applyFilter (remember) {
+      var query = (qInput.value || '').trim().toLowerCase();
+      var time = timeSelect.value;
+      var who = whoSelect.value;
+      var shown = 0;
+
+      cards.forEach(function (card) {
+        var minutes = parseInt(card.getAttribute('data-minutes'), 10) || 0;
+        var players = (card.getAttribute('data-players') || '').split(/\s+/);
+        var visible = matchesTime(minutes, time);
+        if (visible && who) visible = players.indexOf(who) !== -1;
+        if (visible && query) visible = card.textContent.toLowerCase().indexOf(query) !== -1;
+        card.classList.toggle('is-filtered-out', !visible);
+        if (visible) shown += 1;
+      });
+
+      if (count) count.textContent = shown === cards.length ? 'Six games' : shown + ' of 6 games';
+      if (empty) empty.hidden = shown !== 0;
+
+      if (remember) {
+        saveParam('q', query);
+        saveParam('len', time);
+        saveParam('who', who);
+      }
+    }
+
+    if (params.get('q')) qInput.value = params.get('q');
+    if (params.get('len')) timeSelect.value = params.get('len');
+    if (params.get('who')) whoSelect.value = params.get('who');
+
+    form.addEventListener('input', function () { applyFilter(true); });
+    form.addEventListener('change', function () { applyFilter(true); });
+    form.addEventListener('submit', function (event) { event.preventDefault(); applyFilter(true); });
+
+    if (reset) {
+      reset.addEventListener('click', function () {
+        qInput.value = '';
+        timeSelect.value = '';
+        whoSelect.value = '';
+        applyFilter(true);
+        qInput.focus();
+      });
+    }
+
+    applyFilter(false);
+  }
+
+  /* ----------------------------------------------------------------- units */
+
+  var unitButtons = document.querySelectorAll('.units [data-unit]');
+  var unitValues = document.querySelectorAll('.unit[data-mg][data-mmol]');
+
+  if (unitButtons.length && unitValues.length) {
+    var choose = function (mode) {
+      Array.prototype.forEach.call(unitValues, function (element) {
+        var value = element.getAttribute(mode === 'mmol' ? 'data-mmol' : 'data-mg');
+        if (value) element.textContent = value;
+      });
+      Array.prototype.forEach.call(unitButtons, function (button) {
+        button.setAttribute('aria-pressed', button.getAttribute('data-unit') === mode ? 'true' : 'false');
+      });
+      try { window.localStorage.setItem('sokeri-units', mode); } catch (error) { /* private mode */ }
+    };
+
+    Array.prototype.forEach.call(unitButtons, function (button) {
+      button.addEventListener('click', function () { choose(button.getAttribute('data-unit')); });
+    });
+
+    var saved = null;
+    try { saved = window.localStorage.getItem('sokeri-units'); } catch (error) { saved = null; }
+    if (saved === 'mmol') choose('mmol');
+  }
+
+  /* ------------------------------------------------------- picker in the URL */
+
+  var picker = document.getElementById('picker-form');
+
+  if (picker) {
+    var map = { time: 't', company: 'c', mood: 'm' };
+    var names = ['time', 'company', 'mood'];
+    var restoring = true;
+
+    names.forEach(function (name) {
+      var value = params.get(map[name]);
+      if (!value) return;
+      var input = picker.querySelector('input[name="' + name + '"][value="' + value + '"]');
+      if (input) input.checked = true;
+    });
+
+    picker.addEventListener('change', function () {
+      if (restoring) return;
+      names.forEach(function (name) {
+        var checked = picker.querySelector('input[name="' + name + '"]:checked');
+        saveParam(map[name], checked ? checked.value : '');
+      });
+    });
+
+    picker.dispatchEvent(new Event('change', { bubbles: true }));
+    restoring = false;
+  }
+
+  /* ------------------------------------------------- paper keeps the answers */
+
+  window.addEventListener('beforeprint', function () {
+    Array.prototype.forEach.call(document.querySelectorAll('details:not([open])'), function (item) {
+      item.setAttribute('data-was-closed', '');
+      item.open = true;
+    });
+  });
+
+  window.addEventListener('afterprint', function () {
+    Array.prototype.forEach.call(document.querySelectorAll('details[data-was-closed]'), function (item) {
+      item.open = false;
+      item.removeAttribute('data-was-closed');
+    });
+  });
+
+  /* --------------------------------------------------------- new tab hints */
+
+  Array.prototype.forEach.call(document.querySelectorAll('a[target="_blank"]'), function (link) {
+    if (link.querySelector('.sr-only')) return;
+    var hint = document.createElement('span');
+    hint.className = 'sr-only';
+    hint.textContent = ' (opens in a new tab)';
+    link.appendChild(hint);
+  });
+
+  /* ------------------------------------------------------- offline cache */
+
+  var offlineUrl = script && script.getAttribute('data-sw');
+  if (offlineUrl && 'serviceWorker' in navigator) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register(offlineUrl).catch(function () { /* offline is optional */ });
+    });
+  }
 })();

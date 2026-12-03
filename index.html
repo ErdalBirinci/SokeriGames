@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SOKERI — Six games about type 1 diabetes</title>
-<meta name="description" content="Six free browser games about type 1 diabetes: a reflex game, a roguelike deckbuilder, a pixel dungeon, a carb-guessing game, an empathy card game and a satire. No accounts, no trackers — and not medical advice.">
+<meta name="description" content="Six free browser games about type 1 diabetes: reflex, deckbuilding, an idle dungeon, carb guessing, a card game and a satire. No accounts, no trackers.">
 <meta name="theme-color" content="#07070c">
 <meta name="color-scheme" content="dark">
 <meta name="robots" content="index,follow">
@@ -30,7 +30,9 @@
 <link rel="preload" href="assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<link rel="stylesheet" href="styles.css?v=4">
 <noscript><style>.reveal{opacity:1 !important;transform:none !important}.ticker-toggle{display:none}</style></noscript>
 <script type="application/ld+json">
 {
@@ -41,12 +43,45 @@
   "url": "https://erdalbirinci.github.io/SokeriGames/",
   "numberOfItems": 6,
   "itemListElement": [
-    { "@type": "ListItem", "position": 1, "name": "HypoDash", "url": "https://erdalbirinci.github.io/HypoDash/" },
-    { "@type": "ListItem", "position": 2, "name": "SokerDeck", "url": "https://erdalbirinci.github.io/SokerDeck/" },
-    { "@type": "ListItem", "position": 3, "name": "SokeriPet", "url": "https://erdalbirinci.github.io/SokeriPet/" },
-    { "@type": "ListItem", "position": 4, "name": "CarbGuessr", "url": "https://erdalbirinci.github.io/CarbGuessr/" },
-    { "@type": "ListItem", "position": 5, "name": "3 A.M. Compression Low", "url": "https://erdalbirinci.github.io/3AMComp/" },
-    { "@type": "ListItem", "position": 6, "name": "Pancreas Inc.", "url": "https://erdalbirinci.github.io/PancreasINC/" }
+    { "@type": "ListItem", "position": 1, "name": "HypoDash", "url": "https://erdalbirinci.github.io/SokeriGames/games/hypodash.html" },
+    { "@type": "ListItem", "position": 2, "name": "SokerDeck", "url": "https://erdalbirinci.github.io/SokeriGames/games/sokerdeck.html" },
+    { "@type": "ListItem", "position": 3, "name": "SokeriPet", "url": "https://erdalbirinci.github.io/SokeriGames/games/sokeripet.html" },
+    { "@type": "ListItem", "position": 4, "name": "CarbGuessr", "url": "https://erdalbirinci.github.io/SokeriGames/games/carbguessr.html" },
+    { "@type": "ListItem", "position": 5, "name": "3 A.M. Compression Low", "url": "https://erdalbirinci.github.io/SokeriGames/games/3am.html" },
+    { "@type": "ListItem", "position": 6, "name": "Pancreas Inc.", "url": "https://erdalbirinci.github.io/SokeriGames/games/pancreas-inc.html" }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is it really free? What is the catch?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Every game is free, with no adverts, no purchases and no account. There is no catch and no upsell; the source of all six is public." }
+    },
+    {
+      "@type": "Question",
+      "name": "Who are the games for?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Teenagers and adults, with or without type 1. They assume some reading and a bit of patience, and the educators page turns two of them into a 45-minute session." }
+    },
+    {
+      "@type": "Question",
+      "name": "What do you collect?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Nothing. No accounts, no cookies, no analytics and no third-party requests. Best runs and saved progress live in the browser's storage." }
+    },
+    {
+      "@type": "Question",
+      "name": "Do they work offline or on a school network?",
+      "acceptedAnswer": { "@type": "Answer", "text": "This page and SokerDeck keep working once loaded, and 3 A.M. installs to a home screen. The others need a connection, and SokeriPet is a Chrome extension rather than a web page." }
+    },
+    {
+      "@type": "Question",
+      "name": "Is any of this medical advice?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. None of the six is a medical device and every number is written for play. In an emergency, follow the person's plan and call your local emergency number." }
+    }
   ]
 }
 </script>
@@ -110,17 +145,17 @@
             Meet the six
             <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </a>
-          <a class="btn btn-ghost" href="https://erdalbirinci.github.io/HypoDash/game.html" target="_blank" rel="noopener">
-            Play HypoDash
-            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 12L12 4M12 4H5.5M12 4v6.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <a class="btn btn-ghost" href="#picker">
+            Pick one for me
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </a>
         </div>
       </div>
 
       <div class="hero-art reveal" data-delay="3" aria-hidden="true">
-        <div class="hero-shot hero-shot--a"><img src="assets/img/sokerdeck-title.jpg" alt="" width="1280" height="720" decoding="async"></div>
-        <div class="hero-shot hero-shot--b"><img src="assets/img/hypodash-play.png" alt="" width="480" height="270" decoding="async"></div>
-        <div class="hero-shot hero-shot--c"><img src="assets/img/carbguessr-reveal.jpg" alt="" width="1265" height="720" decoding="async"></div>
+        <div class="hero-shot hero-shot--a"><img src="assets/img/sokerdeck-title.webp" srcset="assets/img/sokerdeck-title-640.webp 640w, assets/img/sokerdeck-title.webp 1280w" sizes="(max-width: 900px) 92vw, 560px" alt="" width="1280" height="720" decoding="async"></div>
+        <div class="hero-shot hero-shot--b"><img src="assets/img/hypodash-play.webp" alt="" width="480" height="270" decoding="async"></div>
+        <div class="hero-shot hero-shot--c"><img src="assets/img/carbguessr-reveal.webp" srcset="assets/img/carbguessr-reveal-632.webp 632w, assets/img/carbguessr-reveal.webp 1265w" sizes="(max-width: 900px) 92vw, 560px" alt="" width="1265" height="720" decoding="async"></div>
       </div>
 
       <ul class="hero-meta reveal" data-delay="4">
@@ -194,20 +229,51 @@
         </p>
       </div>
 
+      <div class="games-tools">
+        <form class="filter-bar" id="game-filter" role="search" aria-label="Filter the six games">
+          <label class="filter-field">
+            <span>Search</span>
+            <input type="search" id="filter-q" name="q" placeholder="Name, genre, keyword" autocomplete="off">
+          </label>
+          <label class="filter-field">
+            <span>Time</span>
+            <select id="filter-time" name="len">
+              <option value="">Any length</option>
+              <option value="5">Under 5 minutes</option>
+              <option value="15">5 to 15 minutes</option>
+              <option value="ambient">Something ambient</option>
+            </select>
+          </label>
+          <label class="filter-field">
+            <span>Players</span>
+            <select id="filter-players" name="who">
+              <option value="">Anyone</option>
+              <option value="solo">Just me</option>
+              <option value="group">More than one</option>
+            </select>
+          </label>
+          <p class="filter-count" id="filter-count" aria-live="polite" aria-atomic="true">Six games</p>
+        </form>
+      </div>
+
+      <p class="filter-empty" id="filter-empty" hidden>
+        No game matches those filters. <button type="button" class="linkish" id="filter-reset">Clear the filters</button>.
+      </p>
+
       <div class="games-grid">
 
         <!-- 01 HypoDash -->
-        <article class="card reveal" style="--g:#ffb020; --g-soft:rgba(255,176,32,.18)">
+        <article class="card reveal" data-name="HypoDash" data-minutes="1" data-players="solo" style="--g:#ffb020; --g-soft:rgba(255,176,32,.18)">
           <div class="card-media">
             <div class="shot shot--wide is-pixel">
-              <img src="assets/img/hypodash-play.png" alt="Screenshot: the HypoDash play screen, with a capsule threading an insulin gate between amber glucose orbs and the glucose bar reading 65%, euglycemia." width="480" height="270" loading="lazy" decoding="async">
+              <img src="assets/img/hypodash-play.webp" alt="Screenshot: the HypoDash play screen, with a capsule threading an insulin gate between amber glucose orbs and the glucose bar reading 65%, euglycemia." width="480" height="270" loading="lazy" decoding="async">
             </div>
             <span class="card-index">01</span>
             <span class="card-genre">Reflex arcade</span>
           </div>
           <div class="card-body">
             <p class="card-kicker">One minute, both ends lethal</p>
-            <h3 class="card-title"><a href="https://erdalbirinci.github.io/HypoDash/" target="_blank" rel="noopener">HypoDash</a></h3>
+            <h3 class="card-title"><a href="games/hypodash.html">HypoDash</a></h3>
             <p class="card-meta"><span>Timed</span><span>Keyboard &amp; touch</span></p>
             <p class="card-lede">
               Three lanes, one glucose bar, and both ends of the meter are lethal. Eat fast carbs, thread
@@ -228,23 +294,22 @@
                 <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.73.5.5 5.73.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.55v-2.1c-3.2.7-3.88-1.4-3.88-1.4-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.12 3.05.74.81 1.18 1.84 1.18 3.1 0 4.43-2.69 5.4-5.25 5.69.41.36.78 1.06.78 2.14v3.17c0 .3.2.66.8.55A11.5 11.5 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5z"/></svg>
                 Source
               </a>
-              <a class="card-site" href="https://erdalbirinci.github.io/HypoDash/" target="_blank" rel="noopener">Game site <span aria-hidden="true">↗</span></a>
             </div>
           </div>
         </article>
 
         <!-- 02 SokerDeck -->
-        <article class="card reveal" data-delay="1" style="--g:#9d7bff; --g-soft:rgba(157,123,255,.2)">
+        <article class="card reveal" data-delay="1" data-name="SokerDeck" data-minutes="10" data-players="solo" style="--g:#9d7bff; --g-soft:rgba(157,123,255,.2)">
           <div class="card-media">
             <div class="shot shot--wide">
-              <img src="assets/img/sokerdeck-title.jpg" alt="Screenshot: the SokerDeck title screen, with the wordmark above Start a New Day and the runs, days survived and best wave counters." width="1280" height="720" loading="lazy" decoding="async">
+              <img src="assets/img/sokerdeck-title.webp" srcset="assets/img/sokerdeck-title-640.webp 640w, assets/img/sokerdeck-title.webp 1280w" sizes="(max-width: 900px) 92vw, 560px" alt="Screenshot: the SokerDeck title screen, with the wordmark above Start a New Day and the runs, days survived and best wave counters." width="1280" height="720" loading="lazy" decoding="async">
             </div>
             <span class="card-index">02</span>
             <span class="card-genre">Roguelike deckbuilder</span>
           </div>
           <div class="card-body">
             <p class="card-kicker">One day, one deck</p>
-            <h3 class="card-title"><a href="https://erdalbirinci.github.io/SokerDeck/" target="_blank" rel="noopener">SokerDeck</a></h3>
+            <h3 class="card-title"><a href="games/sokerdeck.html">SokerDeck</a></h3>
             <p class="card-meta"><span>Untimed</span><span>Stability, not speed</span></p>
             <p class="card-lede">
               One ordinary Tuesday, 06:40 to 23:30. Seven stops, twenty-four cards, six telegraphed enemies
@@ -265,23 +330,22 @@
                 <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.73.5.5 5.73.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.55v-2.1c-3.2.7-3.88-1.4-3.88-1.4-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.12 3.05.74.81 1.18 1.84 1.18 3.1 0 4.43-2.69 5.4-5.25 5.69.41.36.78 1.06.78 2.14v3.17c0 .3.2.66.8.55A11.5 11.5 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5z"/></svg>
                 Source
               </a>
-              <a class="card-site" href="https://erdalbirinci.github.io/SokerDeck/" target="_blank" rel="noopener">Game site <span aria-hidden="true">↗</span></a>
             </div>
           </div>
         </article>
 
         <!-- 03 SokeriPet -->
-        <article class="card reveal" style="--g:#35e0a1; --g-soft:rgba(53,224,161,.18)">
+        <article class="card reveal" data-name="SokeriPet" data-minutes="0" data-players="solo" style="--g:#35e0a1; --g-soft:rgba(53,224,161,.18)">
           <div class="card-media">
             <div class="shot shot--screen">
-              <img src="assets/img/sokeripet-arena.png" alt="Screenshot: the SokeriPet arena on floor 3, a knight with a round shield facing a Gumdrop Slime, with the floor and XP counters in the corners." width="936" height="568" loading="lazy" decoding="async">
+              <img src="assets/img/sokeripet-arena.webp" srcset="assets/img/sokeripet-arena-468.webp 468w, assets/img/sokeripet-arena.webp 936w" sizes="(max-width: 900px) 92vw, 560px" alt="Screenshot: the SokeriPet arena on floor 3, a knight with a round shield facing a Gumdrop Slime, with the floor and XP counters in the corners." width="936" height="568" loading="lazy" decoding="async">
             </div>
             <span class="card-index">03</span>
             <span class="card-genre">Idle RPG · Chrome</span>
           </div>
           <div class="card-body">
             <p class="card-kicker">Time in range, as a dungeon</p>
-            <h3 class="card-title"><a href="https://erdalbirinci.github.io/SokeriPet/" target="_blank" rel="noopener">SokeriPet</a></h3>
+            <h3 class="card-title"><a href="games/sokeripet.html">SokeriPet</a></h3>
             <p class="card-meta"><span>Ambient</span><span>No input needed</span></p>
             <p class="card-lede">
               Your glucose curve is a dungeon. Every minute inside your target band charges a knight's shield
@@ -302,23 +366,22 @@
                 <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.73.5.5 5.73.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.55v-2.1c-3.2.7-3.88-1.4-3.88-1.4-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.12 3.05.74.81 1.18 1.84 1.18 3.1 0 4.43-2.69 5.4-5.25 5.69.41.36.78 1.06.78 2.14v3.17c0 .3.2.66.8.55A11.5 11.5 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5z"/></svg>
                 Source
               </a>
-              <a class="card-site" href="https://erdalbirinci.github.io/SokeriPet/" target="_blank" rel="noopener">Install guide <span aria-hidden="true">↗</span></a>
             </div>
           </div>
         </article>
 
         <!-- 04 CarbGuessr -->
-        <article class="card reveal" data-delay="1" style="--g:#c9ec57; --g-soft:rgba(201,236,87,.16)">
+        <article class="card reveal" data-delay="1" data-name="CarbGuessr" data-minutes="10" data-players="solo group" style="--g:#c9ec57; --g-soft:rgba(201,236,87,.16)">
           <div class="card-media">
             <div class="shot shot--wide">
-              <img src="assets/img/carbguessr-reveal.jpg" alt="Screenshot: the CarbGuessr reveal screen, with a bowl of pesto pasta beside the score, the net-carb and speed calls, and the modelled blood-glucose curve." width="1265" height="720" loading="lazy" decoding="async">
+              <img src="assets/img/carbguessr-reveal.webp" srcset="assets/img/carbguessr-reveal-632.webp 632w, assets/img/carbguessr-reveal.webp 1265w" sizes="(max-width: 900px) 92vw, 560px" alt="Screenshot: the CarbGuessr reveal screen, with a bowl of pesto pasta beside the score, the net-carb and speed calls, and the modelled blood-glucose curve." width="1265" height="720" loading="lazy" decoding="async">
             </div>
             <span class="card-index">04</span>
             <span class="card-genre">Estimation quiz</span>
           </div>
           <div class="card-body">
             <p class="card-kicker">Read the plate, call two numbers</p>
-            <h3 class="card-title"><a href="https://erdalbirinci.github.io/CarbGuessr/" target="_blank" rel="noopener">CarbGuessr</a></h3>
+            <h3 class="card-title"><a href="games/carbguessr.html">CarbGuessr</a></h3>
             <p class="card-meta"><span>Timed</span><span>Image-based</span></p>
             <p class="card-lede">
               Real plates, two numbers, forty-five seconds each. Call the net carbs and how fast glucose will
@@ -339,20 +402,19 @@
                 <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.73.5.5 5.73.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.55v-2.1c-3.2.7-3.88-1.4-3.88-1.4-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.12 3.05.74.81 1.18 1.84 1.18 3.1 0 4.43-2.69 5.4-5.25 5.69.41.36.78 1.06.78 2.14v3.17c0 .3.2.66.8.55A11.5 11.5 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5z"/></svg>
                 Source
               </a>
-              <a class="card-site" href="https://erdalbirinci.github.io/CarbGuessr/" target="_blank" rel="noopener">Game site <span aria-hidden="true">↗</span></a>
             </div>
           </div>
         </article>
 
         <!-- 05 3 A.M. Compression Low -->
-        <article class="card card--pair reveal" style="--g:#ff6a55; --g-soft:rgba(255,106,85,.18)">
+        <article class="card card--pair reveal" data-name="3 A.M. Compression Low" data-minutes="15" data-players="group" style="--g:#ff6a55; --g-soft:rgba(255,106,85,.18)">
           <div class="card-media">
             <div class="shot-pair">
               <div class="shot shot--tall">
-                <img src="assets/img/3am-turn.png" alt="Screenshot: a 3 A.M. Compression Low turn, showing the card The 52 Before Coffee with four responses and their Bandwidth costs." width="390" height="844" loading="lazy" decoding="async">
+                <img src="assets/img/3am-turn.webp" alt="Screenshot: a 3 A.M. Compression Low turn, showing the card The 52 Before Coffee with four responses and their Bandwidth costs." width="390" height="844" loading="lazy" decoding="async">
               </div>
               <div class="shot shot--tall">
-                <img src="assets/img/3am-dawn.png" alt="Screenshot: the dawn screen of 3 A.M. Compression Low, with the trust reveal and the ending Still Learning." width="390" height="844" loading="lazy" decoding="async">
+                <img src="assets/img/3am-dawn.webp" alt="Screenshot: the dawn screen of 3 A.M. Compression Low, with the trust reveal and the ending Still Learning." width="390" height="844" loading="lazy" decoding="async">
               </div>
             </div>
             <span class="card-index">05</span>
@@ -360,7 +422,7 @@
           </div>
           <div class="card-body">
             <p class="card-kicker">For the people in the room</p>
-            <h3 class="card-title"><a href="https://erdalbirinci.github.io/3AMComp/" target="_blank" rel="noopener">3 A.M. Compression Low</a></h3>
+            <h3 class="card-title"><a href="games/3am.html">3 A.M. Compression Low</a></h3>
             <p class="card-meta"><span>Untimed</span><span>2–5 players</span></p>
             <p class="card-lede">
               Three choices, six units of energy, and someone you love half asleep next to you. Twenty-four
@@ -381,23 +443,22 @@
                 <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.73.5.5 5.73.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.55v-2.1c-3.2.7-3.88-1.4-3.88-1.4-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.12 3.05.74.81 1.18 1.84 1.18 3.1 0 4.43-2.69 5.4-5.25 5.69.41.36.78 1.06.78 2.14v3.17c0 .3.2.66.8.55A11.5 11.5 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5z"/></svg>
                 Source
               </a>
-              <a class="card-site" href="https://erdalbirinci.github.io/3AMComp/" target="_blank" rel="noopener">Game site <span aria-hidden="true">↗</span></a>
             </div>
           </div>
         </article>
 
         <!-- 06 Pancreas Inc. -->
-        <article class="card card--square reveal" data-delay="1" style="--g:#ff7aae; --g-soft:rgba(255,122,174,.18)">
+        <article class="card card--square reveal" data-delay="1" data-name="Pancreas Inc." data-minutes="14" data-players="solo" style="--g:#ff7aae; --g-soft:rgba(255,122,174,.18)">
           <div class="card-media">
             <div class="shot shot--square">
-              <img src="assets/img/pancreas-board.jpg" alt="Screenshot: day 1 of Pancreas Inc., with the factory floor marked Line Offline and the glucose, brain, mood and insulin readouts above it." width="973" height="1000" loading="lazy" decoding="async">
+              <img src="assets/img/pancreas-board.webp" srcset="assets/img/pancreas-board-486.webp 486w, assets/img/pancreas-board.webp 973w" sizes="(max-width: 900px) 92vw, 560px" alt="Screenshot: day 1 of Pancreas Inc., with the factory floor marked Line Offline and the glucose, brain, mood and insulin readouts above it." width="973" height="1000" loading="lazy" decoding="async">
             </div>
             <span class="card-index">06</span>
             <span class="card-genre">Satirical management</span>
           </div>
           <div class="card-body">
             <p class="card-kicker">Manual pancreas division</p>
-            <h3 class="card-title"><a href="https://erdalbirinci.github.io/PancreasINC/" target="_blank" rel="noopener">Pancreas Inc.</a></h3>
+            <h3 class="card-title"><a href="games/pancreas-inc.html">Pancreas Inc.</a></h3>
             <p class="card-meta"><span>Untimed</span><span>New seed daily</span></p>
             <p class="card-lede">
               The automated line is dead. You are the line now. Fourteen working days, four budgets, three
@@ -418,7 +479,6 @@
                 <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.73.5.5 5.73.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.55v-2.1c-3.2.7-3.88-1.4-3.88-1.4-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.12 3.05.74.81 1.18 1.84 1.18 3.1 0 4.43-2.69 5.4-5.25 5.69.41.36.78 1.06.78 2.14v3.17c0 .3.2.66.8.55A11.5 11.5 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5z"/></svg>
                 Source
               </a>
-              <a class="card-site" href="https://erdalbirinci.github.io/PancreasINC/" target="_blank" rel="noopener">Game site <span aria-hidden="true">↗</span></a>
             </div>
           </div>
         </article>
@@ -432,7 +492,7 @@
     <div class="wrap">
       <div class="sec-head">
         <div>
-          <p class="eyebrow">Pick a door</p>
+          <p class="eyebrow">03 — Pick a door</p>
           <h2>Three questions, one game.</h2>
         </div>
         <p class="sec-lede">
@@ -461,7 +521,7 @@
         </fieldset>
       </form>
 
-      <div class="picker-result" id="picker-result" aria-live="polite"></div>
+      <div class="picker-result" id="picker-result" aria-live="polite" aria-atomic="true"></div>
     </div>
   </section>
 
@@ -470,8 +530,15 @@
     <div class="wrap">
       <div class="sec-head">
         <div>
-          <p class="eyebrow reveal">03 — The band</p>
+          <p class="eyebrow reveal">04 — The band</p>
           <h2 class="reveal" data-delay="1">Everything happens between two numbers.</h2>
+          <div class="band-units reveal" data-delay="2">
+            <span>Glucose units</span>
+            <div class="units" role="group" aria-label="Glucose units">
+              <button type="button" data-unit="mgdl" aria-pressed="true">mg/dL</button>
+              <button type="button" data-unit="mmol" aria-pressed="false">mmol/L</button>
+            </div>
+          </div>
         </div>
         <p class="sec-lede reveal" data-delay="2">
           The collection spans a whole day, but it keeps returning to the same line: too low, in range, too high.
@@ -501,11 +568,11 @@
           <line class="grid-line" x1="60" y1="260" x2="950" y2="260"/>
           <line class="grid-line" x1="60" y1="280" x2="950" y2="280"/>
 
-          <text class="axis-label" x="4" y="44">400</text>
-          <text class="axis-label" x="4" y="110">300</text>
-          <text class="axis-label" x="4" y="190">180</text>
-          <text class="axis-label" x="4" y="264">70</text>
-          <text class="axis-label" x="4" y="284">40</text>
+          <text class="axis-label unit" x="4" y="44" data-mg="400" data-mmol="22.2">400</text>
+          <text class="axis-label unit" x="4" y="110" data-mg="300" data-mmol="16.7">300</text>
+          <text class="axis-label unit" x="4" y="190" data-mg="180" data-mmol="10.0">180</text>
+          <text class="axis-label unit" x="4" y="264" data-mg="70" data-mmol="3.9">70</text>
+          <text class="axis-label unit" x="4" y="284" data-mg="40" data-mmol="2.2">40</text>
 
           <!-- target band -->
           <rect class="zone" x="60" y="186.7" width="890" height="73.3" rx="6"/>
@@ -549,7 +616,7 @@
             <p>Severe hypoglycaemia and severe hyperglycaemia are both emergencies. Follow the person's emergency plan and call your local emergency number.</p>
           </div>
           <div class="band-note">
-            <h3>70–180 is a reference, not a prescription</h3>
+            <h3><span class="unit" data-mg="70–180" data-mmol="3.9–10.0">70–180</span> is a reference, not a prescription</h3>
             <p>The shaded band is the common international reference range used for play. Your own targets are set by your care team — never by a game. <a href="#sources">Where these numbers come from</a>.</p>
           </div>
         </div>
@@ -562,7 +629,7 @@
     <div class="wrap">
       <div class="sec-head">
         <div>
-          <p class="eyebrow reveal">04 — Sources</p>
+          <p class="eyebrow reveal">05 — Sources</p>
           <h2 class="reveal" data-delay="1">Where the numbers come from.</h2>
         </div>
         <p class="sec-lede reveal" data-delay="2">
@@ -575,7 +642,7 @@
         <div class="source reveal">
           <span class="source-num">01</span>
           <h3>The band</h3>
-          <p>70–180 mg/dL (3.9–10.0 mmol/L) is the range most often used to describe time in range. Under 70 is low, under 54 is a severe low, over 180 is high. Personal targets are set by a care team, not by a game.</p>
+          <p><span class="unit" data-mg="70–180 mg/dL" data-mmol="3.9–10.0 mmol/L">70–180 mg/dL</span> is the range most often used to describe time in range. Under <span class="unit" data-mg="70" data-mmol="3.9">70</span> is low, under <span class="unit" data-mg="54" data-mmol="3.0">54</span> is a severe low, over <span class="unit" data-mg="180" data-mmol="10.0">180</span> is high. Personal targets are set by a care team, not by a game.</p>
         </div>
         <div class="source reveal" data-delay="1">
           <span class="source-num">02</span>
@@ -605,7 +672,7 @@
     <div class="wrap">
       <div class="sec-head">
         <div>
-          <p class="eyebrow reveal">05 — Safeguards</p>
+          <p class="eyebrow reveal">06 — Safeguards</p>
           <h2 class="reveal" data-delay="1">Games, not a medical device.</h2>
         </div>
         <p class="sec-lede reveal" data-delay="2">
@@ -657,12 +724,50 @@
     </div>
   </section>
 
+  <!-- ================= QUESTIONS ================= -->
+  <section class="section faq" id="questions">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow reveal">07 — Questions</p>
+          <h2 class="reveal" data-delay="1">The things people ask first.</h2>
+        </div>
+        <p class="sec-lede reveal" data-delay="2">
+          Short answers, because these come up in classrooms and group chats more often than the design does.
+        </p>
+      </div>
+
+      <div class="game-faq reveal">
+        <details>
+          <summary>Is it really free? What is the catch?</summary>
+          <p>Every game is free, with no adverts, no purchases and no account. There is no catch and no upsell; the source of all six is public if you want to check what a game does with your browser.</p>
+        </details>
+        <details>
+          <summary>Who are the games for?</summary>
+          <p>Teenagers and adults, with or without type 1. They assume some reading and a bit of patience. In a classroom or clinic, the <a href="for-educators.html">educators page</a> turns two of them into a 45-minute session.</p>
+        </details>
+        <details>
+          <summary>What do you collect?</summary>
+          <p>Nothing. No accounts, no cookies, no analytics, no advertising and no third-party requests. Best runs and saved progress live in this browser's storage and disappear when you clear site data. The <a href="privacy.html">privacy policy</a> is short because there is little to describe.</p>
+        </details>
+        <details>
+          <summary>Do they work offline or on a school network?</summary>
+          <p>This page and SokerDeck keep working once loaded, and 3 A.M. installs to a home screen. HypoDash, CarbGuessr, Pancreas Inc. and SokeriPet need a connection, and SokeriPet is a Chrome extension rather than a web page. Nothing here calls a third-party domain, which is usually what a school filter objects to.</p>
+        </details>
+        <details>
+          <summary>Is any of this medical advice?</summary>
+          <p>No. None of the six is a medical device, none has been cleared by a regulator, and every number in them is written for play. In an emergency, follow the person's plan and call your local emergency number — the <a href="medical-disclaimer.html">medical disclaimer</a> says the same at more length.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
   <!-- ================= CRAFT ================= -->
   <section class="section craft" id="craft">
     <div class="wrap">
       <div class="craft-panel reveal">
         <div>
-          <p class="eyebrow">06 — Craft</p>
+          <p class="eyebrow">08 — Craft</p>
           <h2>No accounts. No trackers. No cloud.</h2>
           <p class="sec-lede">
             The collection is deliberately boring under the hood: static files, vanilla JavaScript, no analytics,
@@ -717,12 +822,12 @@
       <div class="foot-col">
         <h3>The six</h3>
         <ul>
-          <li><a href="https://erdalbirinci.github.io/HypoDash/" target="_blank" rel="noopener">HypoDash</a></li>
-          <li><a href="https://erdalbirinci.github.io/SokerDeck/" target="_blank" rel="noopener">SokerDeck</a></li>
-          <li><a href="https://erdalbirinci.github.io/SokeriPet/" target="_blank" rel="noopener">SokeriPet</a></li>
-          <li><a href="https://erdalbirinci.github.io/CarbGuessr/" target="_blank" rel="noopener">CarbGuessr</a></li>
-          <li><a href="https://erdalbirinci.github.io/3AMComp/" target="_blank" rel="noopener">3 A.M. Compression Low</a></li>
-          <li><a href="https://erdalbirinci.github.io/PancreasINC/" target="_blank" rel="noopener">Pancreas Inc.</a></li>
+          <li><a href="games/hypodash.html">HypoDash</a></li>
+          <li><a href="games/sokerdeck.html">SokerDeck</a></li>
+          <li><a href="games/sokeripet.html">SokeriPet</a></li>
+          <li><a href="games/carbguessr.html">CarbGuessr</a></li>
+          <li><a href="games/3am.html">3 A.M. Compression Low</a></li>
+          <li><a href="games/pancreas-inc.html">Pancreas Inc.</a></li>
         </ul>
       </div>
 
@@ -774,6 +879,6 @@
   </div>
 </footer>
 
-<script src="main.js" defer></script>
+<script src="main.js?v=4" data-sw="sw.js" defer></script>
 </body>
 </html>
