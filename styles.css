@@ -2083,4 +2083,29 @@ a { color: inherit; }
       color: #444;
     }
   }
+
+  /* Firefox has no page margin boxes, so the @page footer above simply does not
+     exist there. Gecko does repeat a fixed element on every printed sheet, so
+     that is the fallback: same line, same rule, pinned to the foot of the page
+     content. Detect it with -moz-appearance, which no Blink or WebKit build
+     claims, so Chrome/Edge/Safari keep the margin box and never see two
+     footers. Firefox cannot number pages at all (counter(page) only exists
+     inside margin boxes), so this line carries the address and version only. */
+  @supports (-moz-appearance: none) {
+    body::after {
+      content: "erdalbirinci.github.io/SokeriGames \00b7\00a0SOKERI v1.0";
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding-top: 3pt;
+      border-top: 0.5pt solid #bbb;
+      background: #fff !important;
+      font-family: monospace, monospace;
+      font-size: 7pt;
+      letter-spacing: 0.05em;
+      color: #444 !important;
+      -webkit-text-fill-color: #444 !important;
+    }
+  }
 }
