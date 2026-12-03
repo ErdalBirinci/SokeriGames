@@ -667,29 +667,4 @@
     hint.textContent = ' (opens in a new tab)';
     link.appendChild(hint);
   });
-
-  /* --------------------------------------------- retire the old cache
-     An earlier build registered a service worker here. It is gone; without a
-     version stamp on the assets it would only risk serving a stale stylesheet.
-     Unregister this site's worker (other projects share the origin) and delete
-     the cache it made, so returning visitors fall back to the HTTP cache. */
-
-  if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.getRegistrations().then(function (registrations) {
-      registrations.forEach(function (registration) {
-        var worker = registration.active || registration.waiting || registration.installing;
-        if (worker && /\/SokeriGames\/sw\.js$/.test(worker.scriptURL)) {
-          registration.unregister();
-        }
-      });
-    }).catch(function () { /* nothing registered */ });
-  }
-
-  if (window.caches && caches.keys) {
-    caches.keys().then(function (keys) {
-      keys.forEach(function (key) {
-        if (key.indexOf('sokeri-') === 0) caches.delete(key);
-      });
-    }).catch(function () { /* storage unavailable */ });
-  }
 })();
